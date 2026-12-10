@@ -1,0 +1,123 @@
+# Networking agent: design (draft 1)
+
+Status: design discussion, nothing built yet. Everything below is a plan, not a result.
+
+## 1. Problem
+
+Contacting about 10 Saudi/UAE startup founders with a specific, accurate, personal first message takes hours by hand. Chat tools can draft messages, but they give no record of where each claim came from, no memory between runs, and no measured quality.
+
+Long-term idea: a configurable networking system where a user describes who they want to meet and where to look. First use: Saudi/UAE startup founders, for the author's own outreach.
+
+Positioning: this is proof of work, not a product that beats chat. The unique part is grounding (every claim traced to a saved page), memory (leads, status, follow-ups) and measurement (evals, cost per lead).
+
+## 2. Hard rules
+
+- Read-only public web. No logins. Respect robots.txt, one request per second per host, honest User-Agent, cache every page.
+- The system never contacts anyone. The user sends every message. Telegram buttons approve, edit, skip, or copy-and-mark-sent. They never send to a founder.
+- No LinkedIn or X automation. They enter only through manual capture (the user pastes or saves text).
+- Public company information only. No personal emails or phone numbers. "Way to approach" means a public contact page, a company address, or a channel note.
+- No code, data or ideas from the author's employers.
+- Secrets live in .env and are never printed or committed.
+- Honesty: real numbers, known failures, a LOG.md.
+
+## 3. Solution shape
+
+A staged pipeline with two real agent loops (writer and checker). Stages that are mostly plain code stay plain code.
+
+```mermaid
+flowchart LR
+  F[Feeds x5] --> P[Pull] --> FD[Find LLM] --> R[Research LLM]
+  R --> W[Writer LLM] <--> C[Checker LLM]
+  C --> D[Digest] --> T[Telegram]
+  T --> U[You: review, send, mark]
+  S[(Store: pages on disk + SQLite)]
+  CAP[Capture: pasted pages] --> S
+  ME[Profile builder] --> S
+```
+
+## 4. Components
+
+| # | Component | Type | What it does | What can go wrong | How it is evaluated |
+|---|---|---|---|---|---|
+| 1 | Sources and Pull | code | Reads configured sources into a standard Item row (title, link, date, source, summary). Saves raw responses. | Feed breaks, blocked host, duplicates | Fixtures of saved feeds; dedupe test |
+| 2 | Find | LLM (small) | Decides if an item is real funding news for a company that fits the profile; extracts company name and country | Wrong company, non-news, duplicates of one round | Labeled set of 40 headlines: precision and recall |
+| 3 | Research | fetch plus LLM | Fetches company site, about, careers, press pages; builds a fact sheet where each fact cites a saved page | JS-only sites, thin pages, wrong entity | Hand-checked fact sheets for 10 companies |
+| 4 | Profile builder | LLM, runs rarely | Reads the author's site and pasted or exported profile text; writes a "me" file and style notes from 5 to 10 writing samples | Overclaiming skills | Author reads and corrects it once |
+| 5 | Writer | LLM (larger) | Drafts a 60 to 80 word message using only the fact sheet and the me file | Invented detail, generic tone | Edit rate by author; style check |
+| 6 | Checker | LLM (larger) | Splits the draft into claims, tests each against saved pages, returns pass or fail per claim. One retry to the writer. | Misses a wrong claim, rejects a right one | Seeded bad drafts: catch rate and false alarm rate |
+| 7 | Digest and Telegram | code | Builds a markdown and CSV digest from the database; sends it and a card per lead | Bot setup, message length | Manual; snapshot tests |
+| 8 | Store | SQLite plus files | items, leads, facts, drafts, checks, status | Schema churn | Tests on state transitions |
+| 9 | Capture | code | Accepts pasted or saved text (LinkedIn, X, anything) as a saved page | User pastes wrong thing | Manual |
+
+Lead status: new, drafted, approved, sent, replied, closed. Follow-up = sent more than N days ago with no reply. The user sets status; the agent never learns it from anywhere else.
+
+## 5. Source model
+
+Each source is an adapter with one method returning Items. Config chooses which run.
+
+| Adapter | Week 1 |
+|---|---|
+| RSS or Atom | built |
+| Google News search (RSS) | built |
+| Company pages (single URL) | built |
+| Capture (paste or file) | built, minimal |
+| Public forum APIs (Hacker News, Reddit) | slot only |
+| Sitemap, listing page | slot only |
+| Per-user generated recipes | phase 2 |
+| Automated LinkedIn or X | not planned; would be opt-in at the user's risk |
+
+Week-1 feeds: Wamda, Google News, TechCrunch, Flat6Labs, Misk. See 01-research/01_sources.md.
+
+## 6. Data flow
+
+pull -> items -> find -> leads -> research (pages saved, facts stored) -> write -> check -> (retry once) -> digest -> Telegram -> user marks status.
+Every stage reads saved data, never the network, except Pull and Research. Any stage can re-run alone.
+
+## 7. Evals and the case study
+
+Case study numbers, all measured, none promised in advance:
+- Minutes per lead before and after.
+- Drafts that needed edits, and what kind.
+- Facts the checker flagged as wrong, and how many of those it should have caught (seeded test).
+- Find precision and recall on a labeled set.
+- Cost per run and per lead (token counts logged per call).
+- Known failures section: sites unreadable, wrong companies, checker misses.
+
+## 8. Models
+
+Small model (claude-haiku-5-5) for Find. claude-sonnet-5-5 for Research extraction, Writer and Checker. No agent framework: plain Python 3.12, uv, Anthropic SDK, httpx, feedparser, trafilatura, pydantic, sqlite3, pytest.
+
+## 9. Risks
+
+- Checker looks smart but is wrong: validate it against seeded bad drafts before trusting any number.
+- Source blocking or terms: read terms for Wamda, Zawya, Flat6Labs before going public.
+- Competitor overlap: one candidate company may sit near the author's employer's space. Keep any such company out of the sample set and do not use employer ideas.
+- Privacy: store only public company facts. Do not print or store founders' private details.
+- Scope creep from "multipurpose": keep the profile in config, build one profile.
+
+## 10. One-week scope (about 15 hours)
+
+Order matters; later items are cut first.
+1. Store, fetcher with cache and robots check, RSS adapter, Pull.
+2. Find with a small labeled set.
+3. Research (company site only) and fact sheets.
+4. Writer and Checker with the retry loop and the seeded-error eval.
+5. Digest file and status commands (`agent mark`).
+6. Profile builder.
+7. Telegram delivery with buttons (stretch).
+8. README, case study, LOG.md.
+
+## 11. Definition of done
+
+- 10 real leads run through end to end, each with a draft the author would actually send after review.
+- Every claim in a shipped draft traces to a saved page.
+- Case study numbers are real and the failures are listed.
+- README is honest about scope: RSS and company pages shipped, the rest are slots.
+- No secrets or private founder details in the repo.
+
+## 12. Open items
+
+- Telegram button set: assumed approve, edit, skip, copy-and-mark-sent.
+- Whether Google News stays as a dependency.
+- Terms of service review for sources.
+- Final repo name and public README wording.
