@@ -23,6 +23,50 @@ One run goes left to right: the user starts it, code downloads and parses five R
 
 Python 3.12, uv, Anthropic SDK (Haiku for lead picking, Sonnet for the rest), httpx, feedparser, trafilatura, pydantic, SQLite, pytest. No agent framework.
 
+## Proposed structure (not implemented yet)
+
+This is the planned layout. Folders and files will be added as they are built.
+
+```
+kinfolk/
+├── config/
+│   ├── env.py              # secrets and env values, validated (pydantic-settings)
+│   ├── profile.py          # reads profile.yaml and validates it
+│   └── profile.yaml        # the values you edit: feeds, lead rules, models
+├── scripts/                # the commands you run, outside src
+│   ├── run.py              # runs the stages in order
+│   ├── mark.py             # set lead status
+│   └── add.py              # add a source or capture pasted text
+├── src/kinfolk/
+│   ├── contracts/          # shared data shapes, one file per concept
+│   │   ├── item.py  lead.py  fact.py
+│   │   └── draft.py  check.py  status.py
+│   ├── lib/                # shared tools used by any stage
+│   │   ├── llm/            # the single place that calls the LLM
+│   │   ├── db/             # SQLite and saved pages
+│   │   └── http/           # fetcher: robots.txt, rate limit, cache
+│   └── stages/             # one folder per step in the diagram
+│       ├── sources/        # fetch and parse feeds and pages
+│       ├── picker/         # Lead Picker
+│       ├── researcher/     # Researcher
+│       ├── writer/         # Writer
+│       ├── checker/        # Checker
+│       └── report/         # digest and Telegram cards
+├── evals/                  # labeled sets and scoring scripts, per stage
+├── tests/                  # unit tests and saved feed fixtures
+├── data/                   # gitignored: SQLite database, saved pages
+├── docs/   assets/   LOG.md   README.md   pyproject.toml
+```
+
+Rules the layout is meant to enforce:
+
+- A stage can use `lib/`, `config/` and `contracts/`. It never imports another stage's internals.
+- `contracts/` holds data shapes only: no logic and no I/O.
+- Anything that touches the network, the database or the LLM goes through `lib/`.
+- Each stage starts as one file. When it grows, it becomes a folder of the same name with an `__init__.py` as its front door.
+- Behavior comes from `config/profile.yaml`. The code does not mention Saudi, founders or funding.
+- `evals/` and `tests/` depend on `src/`, never the other way round.
+
 ## Docs
 
 - [Sources](docs/01-research/01_sources.md): the five feeds and what was skipped, and why
