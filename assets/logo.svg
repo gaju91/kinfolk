@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="180" viewBox="0 0 760 180" role="img" aria-label="Network Agent">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#0891B2"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#4F46E5" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect x="14" y="10" width="150" height="150" rx="38" fill="url(#bg)" filter="url(#sh)"/>
+  <circle cx="120" cy="38" r="52" fill="#FFFFFF" opacity="0.10"/>
+  <g stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <polyline points="55,118 55,52 123,118 123,52"/>
+  </g>
+  <g fill="#FFFFFF">
+    <circle cx="55" cy="118" r="11"/>
+    <circle cx="55" cy="52" r="11"/>
+    <circle cx="123" cy="118" r="11"/>
+    <circle cx="123" cy="52" r="11"/>
+  </g>
+  <circle cx="123" cy="52" r="5" fill="#4F46E5"/>
+  <text x="196" y="88" font-family="-apple-system, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="58" letter-spacing="-1" fill="#0F172A"><tspan font-weight="800">Network</tspan><tspan font-weight="300" fill="url(#word)"> Agent</tspan></text>
+  <text x="198" y="126" font-family="-apple-system, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" letter-spacing="0.3" fill="#64748B">Meet the right people. Say only what is true.</text>
+  <rect x="198" y="140" width="64" height="4" rx="2" fill="url(#bg)"/>
+</svg>

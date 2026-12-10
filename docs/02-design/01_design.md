@@ -1,4 +1,4 @@
-# Networking agent: design (draft 1)
+# Networking agent: design (draft 2)
 
 Status: design discussion, nothing built yet. Everything below is a plan, not a result.
 
@@ -20,33 +20,66 @@ Positioning: this is proof of work, not a product that beats chat. The unique pa
 - Secrets live in .env and are never printed or committed.
 - Honesty: real numbers, known failures, a LOG.md.
 
-## 3. Solution shape
+## 3. Solution shape and architecture
 
 A staged pipeline with two real agent loops (writer and checker). Stages that are mostly plain code stay plain code.
 
-```mermaid
-flowchart LR
-  F[Feeds x5] --> P[Pull] --> FD[Find LLM] --> R[Research LLM]
-  R --> W[Writer LLM] <--> C[Checker LLM]
-  C --> D[Digest] --> T[Telegram]
-  T --> U[You: review, send, mark]
-  S[(Store: pages on disk + SQLite)]
-  CAP[Capture: pasted pages] --> S
-  ME[Profile builder] --> S
-```
+![Architecture: swimlane diagram](architecture.png)
+
+The diagram reads left to right, top to bottom. It starts at the User (START) and ends when the User sends the message by hand (END). Numbers are the order of one run.
+
+### Lanes (who or where)
+
+| Lane | Meaning |
+|---|---|
+| User | The person: runs the agent from a terminal, reviews cards on a phone, sends the final message by hand |
+| Cloud APIs | Services outside the user's machine: the Anthropic Messages API and the Telegram Bot API |
+| Agents (LLM) | The steps that call a model: Lead Picker, Researcher, Writer, Checker, Profile builder |
+| Code | Plain code with no model: agent CLI, Fetcher, Parser, Digest, Telegram bot, and the Local store |
+| Public internet | Read-only public sources: RSS feeds (5 feeds, one source type) and company websites |
+
+The dashed "User's Mac" box covers the Agents and Code lanes. Nothing inside it accepts inbound connections; it only makes outbound calls. The Local store (SQLite plus saved pages on disk) is read and written by every step.
+
+### Steps
+
+1. The user runs `agent run` (START).
+2. The CLI tells the Fetcher to get the configured feeds.
+3. HTTPS GET from the Fetcher to the 5 RSS feeds. The raw XML goes to the Parser.
+4. The Parser turns the XML into clean items (title, link, date, source, summary), drops duplicates, and saves them.
+5. Lead Picker (small LLM) keeps only items that are real funding news for a fitting company.
+6. Picked leads go to the Researcher.
+7. The Researcher asks the Fetcher for the company's about, careers and press pages.
+8. HTTPS GET to the company sites. Pages are saved to disk.
+9. The Researcher (LLM) builds a fact sheet in which every fact cites a saved page.
+10. The Writer (LLM) drafts a 60 to 80 word message from the fact sheet plus the Profile builder's "user and style" file.
+11. The Checker (LLM) tests each claim against the saved pages. A failed draft goes back to the Writer once; after that it is flagged for the human.
+12. The Digest (markdown and CSV) is built and the Telegram bot makes one card per lead.
+13. The bot sends cards to the Telegram Bot API over HTTPS and polls it for button taps (the Mac makes the calls out; nothing comes in).
+14. The Bot API pushes cards to the Telegram app. The user reviews, approves, edits or skips, then sends the message to the founder by hand (END). The agent never contacts anyone.
+
+LLM calls happen in steps 5, 9, 10 and 11 (Haiku for 5, Sonnet for the rest).
+
+### When data is saved
+
+- Fetcher: every downloaded page and feed file goes to disk; a row notes the URL, time and file path.
+- Parser: `items` rows.
+- Lead Picker: `leads` rows with a reason; skipped items stay in `items`.
+- Researcher: `facts` rows, each tied to a saved page.
+- Writer and Checker: `drafts` and `checks` rows. A retry adds a new draft row, so both versions are kept.
+- Telegram buttons: lead status changes (new, drafted, approved, sent, replied, closed). Only the user changes status.
 
 ## 4. Components
 
 | # | Component | Type | What it does | What can go wrong | How it is evaluated |
 |---|---|---|---|---|---|
-| 1 | Sources and Pull | code | Reads configured sources into a standard Item row (title, link, date, source, summary). Saves raw responses. | Feed breaks, blocked host, duplicates | Fixtures of saved feeds; dedupe test |
-| 2 | Find | LLM (small) | Decides if an item is real funding news for a company that fits the profile; extracts company name and country | Wrong company, non-news, duplicates of one round | Labeled set of 40 headlines: precision and recall |
-| 3 | Research | fetch plus LLM | Fetches company site, about, careers, press pages; builds a fact sheet where each fact cites a saved page | JS-only sites, thin pages, wrong entity | Hand-checked fact sheets for 10 companies |
+| 1 | Fetcher and Parser | code | Downloads configured feeds and parses them into a standard Item row (title, link, date, source, summary). Saves raw responses. | Feed breaks, blocked host, duplicates | Fixtures of saved feeds; dedupe test |
+| 2 | Lead Picker | LLM (small) | Decides if an item is real funding news for a company that fits the profile; extracts company name and country | Wrong company, non-news, duplicates of one round | Labeled set of 40 headlines: precision and recall |
+| 3 | Researcher | fetch plus LLM | Fetches company site, about, careers, press pages; builds a fact sheet where each fact cites a saved page | JS-only sites, thin pages, wrong entity | Hand-checked fact sheets for 10 companies |
 | 4 | Profile builder | LLM, runs rarely | Reads the author's site and pasted or exported profile text; writes a "me" file and style notes from 5 to 10 writing samples | Overclaiming skills | Author reads and corrects it once |
 | 5 | Writer | LLM (larger) | Drafts a 60 to 80 word message using only the fact sheet and the me file | Invented detail, generic tone | Edit rate by author; style check |
 | 6 | Checker | LLM (larger) | Splits the draft into claims, tests each against saved pages, returns pass or fail per claim. One retry to the writer. | Misses a wrong claim, rejects a right one | Seeded bad drafts: catch rate and false alarm rate |
-| 7 | Digest and Telegram | code | Builds a markdown and CSV digest from the database; sends it and a card per lead | Bot setup, message length | Manual; snapshot tests |
-| 8 | Store | SQLite plus files | items, leads, facts, drafts, checks, status | Schema churn | Tests on state transitions |
+| 7 | Digest and Telegram bot | code | Builds a markdown and CSV digest from the database; sends it and a card per lead | Bot setup, message length | Manual; snapshot tests |
+| 8 | Local store | SQLite plus files | items, leads, facts, drafts, checks, status | Schema churn | Tests on state transitions |
 | 9 | Capture | code | Accepts pasted or saved text (LinkedIn, X, anything) as a saved page | User pastes wrong thing | Manual |
 
 Lead status: new, drafted, approved, sent, replied, closed. Follow-up = sent more than N days ago with no reply. The user sets status; the agent never learns it from anywhere else.
@@ -58,7 +91,7 @@ Each source is an adapter with one method returning Items. Config chooses which 
 | Adapter | Week 1 |
 |---|---|
 | RSS or Atom | built |
-| Google News search (RSS) | built |
+| Google News search (an RSS URL, so the same adapter) | built |
 | Company pages (single URL) | built |
 | Capture (paste or file) | built, minimal |
 | Public forum APIs (Hacker News, Reddit) | slot only |
@@ -70,8 +103,8 @@ Week-1 feeds: Wamda, Google News, TechCrunch, Flat6Labs, Misk. See 01-research/0
 
 ## 6. Data flow
 
-pull -> items -> find -> leads -> research (pages saved, facts stored) -> write -> check -> (retry once) -> digest -> Telegram -> user marks status.
-Every stage reads saved data, never the network, except Pull and Research. Any stage can re-run alone.
+fetch -> parse -> items -> lead picker -> leads -> researcher (pages saved, facts stored) -> write -> check -> (retry once) -> digest -> Telegram -> user marks status.
+Every stage reads saved data, never the network, except Fetch and Research. Any stage can re-run alone.
 
 ## 7. Evals and the case study
 
@@ -85,7 +118,7 @@ Case study numbers, all measured, none promised in advance:
 
 ## 8. Models
 
-Small model (claude-haiku-5-5) for Find. claude-sonnet-5-5 for Research extraction, Writer and Checker. No agent framework: plain Python 3.12, uv, Anthropic SDK, httpx, feedparser, trafilatura, pydantic, sqlite3, pytest.
+Small model (claude-haiku-5-5) for the Lead Picker. claude-sonnet-5-5 for Research extraction, Writer and Checker. No agent framework: plain Python 3.12, uv, Anthropic SDK, httpx, feedparser, trafilatura, pydantic, sqlite3, pytest.
 
 ## 9. Risks
 
@@ -98,8 +131,8 @@ Small model (claude-haiku-5-5) for Find. claude-sonnet-5-5 for Research extracti
 ## 10. One-week scope (about 15 hours)
 
 Order matters; later items are cut first.
-1. Store, fetcher with cache and robots check, RSS adapter, Pull.
-2. Find with a small labeled set.
+1. Store, fetcher with cache and robots check, RSS adapter, Parser.
+2. Lead Picker with a small labeled set.
 3. Research (company site only) and fact sheets.
 4. Writer and Checker with the retry loop and the seeded-error eval.
 5. Digest file and status commands (`agent mark`).
@@ -118,6 +151,6 @@ Order matters; later items are cut first.
 ## 12. Open items
 
 - Telegram button set: assumed approve, edit, skip, copy-and-mark-sent.
-- Whether Google News stays as a dependency.
+- Whether Google News stays as one of the 5 feeds.
 - Terms of service review for sources.
 - Final repo name and public README wording.
