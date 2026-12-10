@@ -2,17 +2,22 @@
 
 Probed 2026-12-10 with plain GET requests (robots.txt, homepage, common feed paths). Status codes only; terms of service not yet read. Re-check before relying on any of these.
 
-## Use (verified reachable)
+## Use (week 1: five feed sources only)
 
 | Source | What it gives | Access | Notes |
 |---|---|---|---|
 | Wamda | MENA funding stories | /feed (200); robots allows articles, blocks /search and /api | Primary finder source. Feed titles did not parse in my quick check; needs a proper XML parse. |
 | Google News RSS search | Funding headlines across many outlets | news.google.com/rss/search?q=... (200) | Best broad net. Returns headline and link only; fetch the original article for text. Query e.g. "Saudi startup raises seed when:30d". |
 | TechCrunch | Larger regional rounds | /feed (200); robots blocks /search only | Fewer rounds, more noise. |
-| Zawya | Business and funding news | Homepage 200, robots permissive, no feed at standard paths | Fetch article pages from links found via Google News. |
 | Flat6Labs | Riyadh/Cairo cohort and demo-day news | /feed (200) | Good for early-stage companies. |
 | Misk | Programs and cohorts | /feed (200) | Lower volume. |
-| Sanabil, STV | Investor portfolio pages | Homepage 200, no feed | Static portfolio pages: scrape rarely, cache. |
+
+## Parked (reachable but no feed found; revisit after week 1)
+
+| Source | Why parked |
+|---|---|
+| Zawya | Reachable, permissive robots, but no feed at /feed, /rss, /rss.xml or /feed.xml. Other feed addresses not checked. |
+| Sanabil, STV | Static investor portfolio pages, no feed. |
 
 ## Skip
 
