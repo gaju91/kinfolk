@@ -1,4 +1,4 @@
-# Networking agent: design (draft 2)
+# Kinfolk: design (draft 2)
 
 Status: design discussion, nothing built yet. Everything below is a plan, not a result.
 

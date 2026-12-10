@@ -1,8 +1,8 @@
-<p align="center"><img src="assets/logo.svg" alt="Network Agent" width="560"></p>
+<p align="center"><img src="assets/logo.svg" alt="Kinfolk" width="560"></p>
 
-# Network Agent
+# Kinfolk
 
-A configurable networking agent: describe who you want to meet and where to look; it finds targets from public sources, researches them, drafts a message and fact-checks it.
+Kinfolk is a configurable networking agent: describe who you want to meet and where to look; it finds targets from public sources, researches them, drafts a message and fact-checks it.
 
 **Status: design only. Nothing is built yet.** First use is research for Saudi and UAE startup founders, as a one-week proof-of-work project.
 
