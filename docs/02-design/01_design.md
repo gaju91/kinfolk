@@ -36,7 +36,7 @@ The diagram reads left to right, top to bottom. It starts at the User (START) an
 | Cloud APIs | Services outside the user's machine: the Anthropic Messages API and the Telegram Bot API |
 | Agents (LLM) | The steps that call a model: Lead Picker, Researcher, Writer, Checker, Profile builder |
 | Code | Plain code with no model: agent CLI, Fetcher, Parser, Digest, Telegram bot, and the Local store |
-| Public internet | Read-only public sources: RSS feeds (5 feeds, one source type) and company websites |
+| Public internet | Read-only public sources: RSS feeds (4 feeds, one source type) and company websites |
 
 The dashed "User's Mac" box covers the Agents and Code lanes. Nothing inside it accepts inbound connections; it only makes outbound calls. The Local store (SQLite plus saved pages on disk) is read and written by every step.
 
@@ -44,7 +44,7 @@ The dashed "User's Mac" box covers the Agents and Code lanes. Nothing inside it 
 
 1. The user runs `agent run` (START).
 2. The CLI tells the Fetcher to get the configured feeds.
-3. HTTPS GET from the Fetcher to the 5 RSS feeds. The raw XML goes to the Parser.
+3. HTTPS GET from the Fetcher to the 4 RSS feeds. The raw XML goes to the Parser.
 4. The Parser turns the XML into clean items (title, link, date, source, summary), drops duplicates, and saves them.
 5. Lead Picker (small LLM) keeps only items that are real funding news for a fitting company.
 6. Picked leads go to the Researcher.
@@ -91,7 +91,6 @@ Each source is an adapter with one method returning Items. Config chooses which 
 | Adapter | Week 1 |
 |---|---|
 | RSS or Atom | built |
-| Google News search (an RSS URL, so the same adapter) | built |
 | Company pages (single URL) | built |
 | Capture (paste or file) | built, minimal |
 | Public forum APIs (Hacker News, Reddit) | slot only |
@@ -99,7 +98,7 @@ Each source is an adapter with one method returning Items. Config chooses which 
 | Per-user generated recipes | phase 2 |
 | Automated LinkedIn or X | not planned; would be opt-in at the user's risk |
 
-Week-1 feeds: Wamda, Google News, TechCrunch, Flat6Labs, Misk. See 01-research/01_sources.md.
+Week-1 feeds: Wamda, TechCrunch, Flat6Labs, Misk. Google News was dropped because its robots.txt disallows our user agent. See 01-research/01_sources.md.
 
 ## 6. Data flow
 
@@ -151,6 +150,5 @@ Order matters; later items are cut first.
 ## 12. Open items
 
 - Telegram button set: assumed approve, edit, skip, copy-and-mark-sent.
-- Whether Google News stays as one of the 5 feeds.
 - Terms of service review for sources.
 - Final repo name and public README wording.

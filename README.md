@@ -10,7 +10,7 @@ Kinfolk is a configurable networking agent: describe who you want to meet and wh
 
 ## How it works
 
-One run goes left to right: the user starts it, code downloads and parses five RSS feeds, an LLM picks real funding-news leads, another fetches and reads each company's public pages into a fact sheet, a writer drafts a short message, a checker tests every claim against the saved pages, and Telegram cards go to the user's phone. The user reviews and sends every message by hand. The agent never contacts anyone.
+One run goes left to right: the user starts it, code downloads and parses four RSS feeds, an LLM picks real funding-news leads, another fetches and reads each company's public pages into a fact sheet, a writer drafts a short message, a checker tests every claim against the saved pages, and Telegram cards go to the user's phone. The user reviews and sends every message by hand. The agent never contacts anyone.
 
 ## Rules
 
@@ -73,5 +73,5 @@ Rules the layout is meant to enforce:
 
 ## Docs
 
-- [Sources](docs/01-research/01_sources.md): the five feeds and what was skipped, and why
+- [Sources](docs/01-research/01_sources.md): the four feeds and what was skipped or parked, and why
 - [Design](docs/02-design/01_design.md): components, data flow, evals, one-week scope
