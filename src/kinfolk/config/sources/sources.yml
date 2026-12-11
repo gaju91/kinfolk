@@ -1,0 +1,16 @@
+sources:
+  - name: Wamda
+    type: rss
+    url: https://www.wamda.com/feed
+  - name: TechCrunch
+    type: rss
+    url: https://techcrunch.com/feed/
+  - name: Flat6Labs
+    type: rss
+    url: https://flat6labs.com/feed/
+  - name: Misk
+    type: rss
+    url: https://misk.org.sa/feed/
+  - name: Google News
+    type: rss
+    url: https://news.google.com/rss/search?q=Saudi+startup+raises+seed+when:30d

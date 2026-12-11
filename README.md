@@ -23,24 +23,27 @@ One run goes left to right: the user starts it, code downloads and parses five R
 
 Python 3.12, uv, Anthropic SDK (Haiku for lead picking, Sonnet for the rest), httpx, feedparser, trafilatura, pydantic, SQLite, pytest. No agent framework.
 
-## Proposed structure (not implemented yet)
+## Proposed structure (partly built)
 
-This is the planned layout. Folders and files will be added as they are built.
+This is the planned layout. Folders and files are added as they are built. Built so far: `config/env.py`, `config/sources/`, `contracts/items.py`.
 
 ```
 kinfolk/
-├── config/
-│   ├── env.py              # secrets and env values, validated (pydantic-settings)
-│   ├── profile.py          # reads profile.yaml and validates it
-│   └── profile.yaml        # the values you edit: feeds, lead rules, models
 ├── scripts/                # the commands you run, outside src
 │   ├── run.py              # runs the stages in order
 │   ├── mark.py             # set lead status
 │   └── add.py              # add a source or capture pasted text
 ├── src/kinfolk/
+│   ├── config/
+│   │   ├── env.py          # secrets and env values, validated (pydantic-settings)
+│   │   └── sources/        # which feeds to read
+│   │       ├── __init__.py       # front door
+│   │       ├── sources.py        # loads and validates sources.yml
+│   │       ├── sources.yml       # the feeds you edit
+│   │       └── test_sources.py
 │   ├── contracts/          # shared data shapes, one file per concept
-│   │   ├── item.py  lead.py  fact.py
-│   │   └── draft.py  check.py  status.py
+│   │   ├── items.py  test_items.py
+│   │   └── lead.py  fact.py  draft.py  check.py  status.py
 │   ├── lib/                # shared tools used by any stage
 │   │   ├── llm/            # the single place that calls the LLM
 │   │   ├── db/             # SQLite and saved pages
@@ -53,7 +56,6 @@ kinfolk/
 │       ├── checker/        # Checker
 │       └── report/         # digest and Telegram cards
 ├── evals/                  # labeled sets and scoring scripts, per stage
-├── tests/                  # unit tests and saved feed fixtures
 ├── data/                   # gitignored: SQLite database, saved pages
 ├── docs/   assets/   LOG.md   README.md   pyproject.toml
 ```
@@ -64,8 +66,10 @@ Rules the layout is meant to enforce:
 - `contracts/` holds data shapes only: no logic and no I/O.
 - Anything that touches the network, the database or the LLM goes through `lib/`.
 - Each stage starts as one file. When it grows, it becomes a folder of the same name with an `__init__.py` as its front door.
-- Behavior comes from `config/profile.yaml`. The code does not mention Saudi, founders or funding.
-- `evals/` and `tests/` depend on `src/`, never the other way round.
+- Tests live next to the code they test (`test_*.py` in the same folder), and only for logic that can fail quietly. Saved feed files for tests sit in a `fixtures/` folder beside the test.
+- Behavior comes from the config files. The code does not mention Saudi, founders or funding.
+- Only `scripts/` reads `config/env.py`; everything else gets paths and settings passed in as arguments, so tests use a temp folder and never touch `data/`.
+- `evals/` depends on `src/`, never the other way round.
 
 ## Docs
 
