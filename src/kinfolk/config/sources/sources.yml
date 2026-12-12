@@ -11,6 +11,3 @@ sources:
   - name: Misk
     type: rss
     url: https://misk.org.sa/feed/
-  - name: Google News
-    type: rss
-    url: https://news.google.com/rss/search?q=Saudi+startup+raises+seed+when:30d
