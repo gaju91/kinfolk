@@ -8,3 +8,17 @@ CREATE TABLE items (
     fetched_at TEXT NOT NULL,
     status TEXT NOT NULL DEFAULT 'new'
 );
+
+CREATE TABLE leads (
+    id TEXT PRIMARY KEY,
+    verdict TEXT NOT NULL,
+    company TEXT,
+    country TEXT,
+    reason TEXT NOT NULL,
+    source TEXT NOT NULL,
+    title TEXT NOT NULL,
+    link TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'new'
+);

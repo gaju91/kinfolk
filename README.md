@@ -46,7 +46,7 @@ kinfolk/
 │   │   └── lead.py  fact.py  draft.py  check.py  status.py
 │   ├── lib/                # shared tools used by any stage
 │   │   ├── llm/            # the single place that calls the LLM
-│   │   ├── db/             # SQLite: migrations, items
+│   │   ├── db/             # SQLite: migrations, items, leads
 │   │   └── http/           # fetcher: honest user agent, robots.txt
 │   └── stages/             # one folder per step in the diagram
 │       ├── sources/        # fetch and parse feeds and pages
