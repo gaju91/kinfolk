@@ -1,0 +1,132 @@
+[
+  {
+    "id": "91382aceeed639f1",
+    "input": {
+      "source": "Wamda",
+      "title": "Lebanese-founded Burger Index raises $4 million in seed funding",
+      "summary": "Spain-based AI data infrastructure startup Burger Index has raised $4 million in a seed funding round led by Vision Ventures, with participation from Sparking Capital and Optiscape. Founded by Lebanese entrepreneurs Wassim Berro and Maurice Karam, Burger Index develops AI-powered data infrastructure that enables businesses to access, query, analyse and monitor live and historical online data across the food and grocery industry through a unified database. Operating across more than 30 countries, the company serves a global customer base that includes DoorDash, Glovo, Nestlé, McDonald’s, Carref"
+    },
+    "expected": {
+      "verdict": "maybe",
+      "company": "Burger Index",
+      "country": "Spain"
+    }
+  },
+  {
+    "id": "68a0286767c97313",
+    "input": {
+      "source": "Wamda",
+      "title": "UAE’s NARVO secures strategic investment from Huma",
+      "summary": "Global AI technology unicorn Huma has announced a strategic investment in UAE-based deeptech company NARVO, alongside plans to establish its international headquarters in Abu Dhabi Global Market (ADGM). The investment amount and funding stage were not disclosed. Founded in 2026 by Ahmed Waqqas Alawlaqi, NARVO is an Emirati-founded technology company based in Masdar City and supported by Mohamed bin Zayed University of Artificial Intelligence (MBZUAI). It develops solutions across artificial intelligence, robotics and autonomous systems, with a focus on physical AI and technological sovereignty"
+    },
+    "expected": {
+      "verdict": "yes",
+      "company": "NARVO",
+      "country": "UAE"
+    }
+  },
+  {
+    "id": "047cba33420a93e5",
+    "input": {
+      "source": "Wamda",
+      "title": "SILQ secures $43 million to expand its B2B financial infrastructure",
+      "summary": "Saudi Arabia-based fintech and B2B commerce platform SILQ has secured $43 million (SAR 162 million) in financing and investment commitments from Fasanara Capital, Growth Catalyst Investment Company and Wa’ed Ventures, the domestic venture capital arm of Aramco. The transaction includes an additional $25 million (SAR 94 million) financing commitment from Fasanara Capital, bringing its total financing exposure to approximately $85.3 million (SAR 320 million), alongside a $10 million (SAR 38 million) investment from Growth Catalyst Fund and strategic equity participation from Wa’ed Ventures. Form"
+    },
+    "expected": {
+      "verdict": "yes",
+      "company": "SILQ",
+      "country": "Saudi Arabia"
+    }
+  },
+  {
+    "id": "f5115654d8b36c8a",
+    "input": {
+      "source": "Wamda",
+      "title": "Saudi Arabia’s OORI secures seven-figure seed funding",
+      "summary": "Saudi Arabia-based fintech OORI has raised a seven-figure dollar seed round co-led by Bunat Ventures and Ibtikar Holding, with participation from Triatlum Advisors, family offices and strategic angel investors. The exact funding amount was not disclosed. Founded in 2023 by Naif Alajmi, OORI is a private market investment platform licensed by Saudi Arabia’s Capital Market Authority (CMA). It aims to broaden access to Shariah-compliant investment opportunities, initially focusing on technology companies across venture, growth and pre-IPO stages. The fresh capital will support OORI’s go-to-market"
+    },
+    "expected": {
+      "verdict": "yes",
+      "company": "OORI",
+      "country": "Saudi Arabia"
+    }
+  },
+  {
+    "id": "939a1772cd68389d",
+    "input": {
+      "source": "Wamda",
+      "title": "UAE’s Retailhub raises $1.2 million in seed funding",
+      "summary": "UAE-based retailtech startup Retailhub has raised $1.2 million in an oversubscribed seed round led by 21 Ventures, with follow-on investment from Oraseya Capital and participation from GO Ventures and other institutional and angel investors. Founded in 2022 by Daniel Alimov and Alena Mishina, Retailhub uses artificial intelligence to provide grocery retailers and delivery platforms with real-time visibility of shelf inventory, helping them improve product availability, address stock shortages and reduce food waste. The Hub71-backed startup currently processes more than 400,000 shelf images dai"
+    },
+    "expected": {
+      "verdict": "yes",
+      "company": "Retailhub",
+      "country": "UAE"
+    }
+  },
+  {
+    "id": "04767fc2d020d36d",
+    "input": {
+      "source": "Wamda",
+      "title": "Egyptian gaming studio Eldera raises funding led by KenKo Ventures",
+      "summary": "Egypt-based video game development studio Eldera has secured an undisclosed early-stage investment led by KenKo Ventures. Founded in 2026 by Naguib Suliman, Eldera develops original video games inspired by Arab history, mythology and culture. The studio is currently preparing to launch its debut title, Last Emir. The investment will support the commercial launch of Last Emir and the studio’s expansion into Saudi Arabia, where it plans to begin operations in Q3 2027. Press release: KenKo Ventures, an ecosystem-enabler and business incubation company operating across Egypt and Saudi Arabia, toda"
+    },
+    "expected": {
+      "verdict": "no",
+      "company": null,
+      "country": null
+    }
+  },
+  {
+    "id": "98080bb6209b9748",
+    "input": {
+      "source": "Wamda",
+      "title": "Sarwa secures $40 million Series C led by Portage",
+      "summary": "UAE-based fintech Sarwa has raised $40 million in a Series C equity round led by Canadian fintech investor Portage, with participation from new investors Tencent and Inovia Capital. The transaction includes an undisclosed secondary share component. Founded in 2017 by Mark Chahwan, Jad Sayegh and Nadine Mezher, Sarwa provides digital investment, wealth management and trading services. The company surpassed $1 billion in client assets in May 2026 and achieved profitability in both 2024 and 2025. The investment will support Sarwa’s growth in the UAE, expansion into additional financial markets, d"
+    },
+    "expected": {
+      "verdict": "yes",
+      "company": "Sarwa",
+      "country": "UAE"
+    }
+  },
+  {
+    "id": "ef6f205fe1e7eec0",
+    "input": {
+      "source": "Wamda",
+      "title": "MENA startup funding surges to $681 million as Saudi Arabia drives recovery",
+      "summary": "Startup investment across the Middle East and North Africa (MENA) rebounded sharply in November 2026, as a wave of large financing transactions and a recovery in equity investment reversed October’s funding slump. Startups across the region raised $681.1 million through 55 deals, nearly 17 times the $40 million recorded in October and almost triple the amount raised in November last year. Deal volume also increased by 72%, pointing to a recovery in investment activity that extended beyond the return of megadeals. Debt financing accounted for 67% of the monthly total, with Saudi fintech Tamara "
+    },
+    "expected": {
+      "verdict": "no",
+      "company": null,
+      "country": null
+    }
+  },
+  {
+    "id": "b827c50a7456b365",
+    "input": {
+      "source": "TechCrunch",
+      "title": "SpaceX-inspired heat pump startup raises $320M to cool data centers",
+      "summary": "Karman claims that its HPU, which can move 10 megawatts of heat, can replace five conventional chillers while using 10% less power."
+    },
+    "expected": {
+      "verdict": "no",
+      "company": null,
+      "country": null
+    }
+  },
+  {
+    "id": "6aa070bc4aa0dd89",
+    "input": {
+      "source": "Flat6Labs",
+      "title": "Flat6Labs Hosts Sixth Demo Day of Riyadh Seed Program",
+      "summary": "Backed by F6 Ventures, the program accelerated 60+ startups, deployed USD 17M, and unlocked USD 38M in follow-on funding and co-investments Riyadh, Saudi Arabia – January 14, 2026 – Flat6Labs hosts today the Sixth Demo Day of its Riyadh Seed Program (RSP) in Riyadh, the most active VC in the Kingdom for the past 3 […] The post Flat6Labs Hosts Sixth Demo Day of Riyadh Seed Program appeared first on Flat6Labs ."
+    },
+    "expected": {
+      "verdict": "no",
+      "company": null,
+      "country": null
+    }
+  }
+]
