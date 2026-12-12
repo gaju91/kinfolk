@@ -7,7 +7,7 @@ class FakeLlm(Llm):
         super().__init__()
         self.reply = reply
 
-    def ask(self, model: str, system: str, prompt: str, max_tokens: int = 500) -> str:
+    def ask(self, model: str, system: str, prompt: str, max_tokens: int = 2000) -> str:
         return self.reply
 
 

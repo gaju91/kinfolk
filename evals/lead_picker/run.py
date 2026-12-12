@@ -38,13 +38,13 @@ def main() -> None:
         if result.verdict != want:
             print(f"     reason: {result.reason}")
 
-    result = score(expected, actual)
+    scored = score(expected, actual)
 
     print()
     print(f"model: {env.picker_model}")
     print(
-        f"correct {result.correct} of {result.total} | "
-        f"missed leads {result.missed_leads} | false alarms {result.false_alarms}"
+        f"correct {scored.correct} of {scored.total} | "
+        f"missed leads {scored.missed_leads} | false alarms {scored.false_alarms}"
     )
 
 
