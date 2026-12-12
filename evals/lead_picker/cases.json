@@ -72,9 +72,9 @@
       "summary": "Egypt-based video game development studio Eldera has secured an undisclosed early-stage investment led by KenKo Ventures. Founded in 2026 by Naguib Suliman, Eldera develops original video games inspired by Arab history, mythology and culture. The studio is currently preparing to launch its debut title, Last Emir. The investment will support the commercial launch of Last Emir and the studio’s expansion into Saudi Arabia, where it plans to begin operations in Q3 2027. Press release: KenKo Ventures, an ecosystem-enabler and business incubation company operating across Egypt and Saudi Arabia, toda"
     },
     "expected": {
-      "verdict": "no",
-      "company": null,
-      "country": null
+      "verdict": "maybe",
+      "company": "Eldera",
+      "country": "Egypt"
     }
   },
   {

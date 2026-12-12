@@ -9,7 +9,7 @@ class Llm:
     def __init__(self, api_key: str | None = None):
         self.api_key = api_key
 
-    def ask(self, model: str, system: str, prompt: str, max_tokens: int = 500) -> str:
+    def ask(self, model: str, system: str, prompt: str, max_tokens: int = 2000) -> str:
         response = litellm.completion(
             model=model,
             max_tokens=max_tokens,
