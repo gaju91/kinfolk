@@ -23,7 +23,7 @@ Short test for any file: if it mentions funding, leads, founders or a source, it
 | Piece | Owns | Never does | Depends on | Status |
 |---|---|---|---|---|
 | `lib/http/fetcher` | Downloading one URL politely: honest user agent, robots.txt check, one request per second per host, timeout. Returns a `FetchResult`. | Saves anything. Knows what the URL is for. Parses. | httpx | Plain fetch built. Throttle and robots next |
-| `lib/db` | SQLite connection and schema. The page store: save a page to disk plus a row, and answer "do I have a copy of this URL younger than N?". Reading and writing rows for each contract. | Downloads. Calls the LLM. Decides what is worth saving. | contracts | Not built |
+| `lib/db` | SQLite connection and schema. The page store: save every downloaded page as a row (url, time, text) and keep old copies. Reading and writing rows for each contract. | Downloads. Calls the LLM. Decides what is worth saving. | contracts | Not built |
 | `lib/llm` | The single place that calls the Anthropic API. Logs tokens and cost per call. | Knows prompts' meaning. | anthropic | Not built |
 | `contracts/` | Data shapes only: Item, Page, Lead, Fact, Draft, Check, Status. | Logic. I/O. | pydantic | Item built |
 | `config/` | `env.py`: secrets and paths. `sources/`: which feeds to read. | Logic beyond loading and validating. | pydantic, yaml | Built |
@@ -35,7 +35,7 @@ Short test for any file: if it mentions funding, leads, founders or a source, it
 
 | Data | Written by | Stored in |
 |---|---|---|
-| Downloaded page or feed file | the page store in `lib/db`, called by whoever fetched it | file under `data/pages/` plus a `pages` row (url, time, status, path) |
+| Downloaded page or feed file | the page store in `lib/db`, called by whoever fetched it | a `pages` row (url, time, text), in the same SQLite file |
 | Pasted text (Capture) | the capture script, through the same page store | same as above |
 | Items | `stages/sources` | `items` |
 | Leads and the reason | `stages/picker` | `leads` |
@@ -43,28 +43,21 @@ Short test for any file: if it mentions funding, leads, founders or a source, it
 | Drafts and checks | writer and checker stages | `drafts`, `checks` |
 | Lead status | the user, through scripts or Telegram buttons | `leads.status` |
 
-The fetcher saves nothing. Saving a page, whether for politeness or as evidence for the checker, is one thing done in one place.
+The fetcher saves nothing. Saving a page, as evidence for the checker, is one thing done in one place: the page store.
 
-## 4. How a page gets fetched (the one place two lib pieces meet)
+## 4. How a page gets fetched and saved
 
-A stage needs a page. The steps are always the same:
+A stage that needs a page does two things, in its own code:
 
-1. Ask the page store for a copy younger than N seconds. If there is one, use it.
-2. Otherwise ask the fetcher for the URL.
-3. If the result is a 200, give it to the page store to save.
-4. Return the page.
+1. Ask the fetcher for the URL.
+2. If the result is a 200, give the text to the page store to save.
 
-Both `stages/sources` and `stages/researcher` need this. Putting it in each stage would duplicate it, and putting it inside `lib/http` or `lib/db` would make one know about the other.
-
-**Decision needed:** where does it live?
-
-- **Recommended:** one small file, `lib/pages.py`, containing a `load_page(url, max_age)` helper built from a fetcher and a store. It is the only lib file allowed to import other lib pieces, and it contains no business rules.
-- Alternative: each stage calls fetcher and store itself. More repetition, no new file.
+There is no "use a cached copy" step. A downloaded feed has already been parsed into items, and the items table skips duplicates, so re-reading an old copy adds nothing. The saved pages exist as evidence, not as a cache. If a later stage needs "the latest copy of this URL", add that method then.
 
 ## 5. Rules this draft assumes
 
 - `lib/` never imports from `stages/`. Stages never import another stage's internals.
-- `lib/http` and `lib/db` do not import each other. Only `lib/pages.py` knows both.
+- `lib/http` and `lib/db` do not import each other. Only a stage uses both.
 - Only `scripts/` reads `config/env.py`. Everything else receives paths and settings as arguments, so tests use a temp folder.
 - Pure logic, such as the feed parser, takes text in and returns objects out. No I/O inside it, so it is easy to test with saved files.
 - Tests sit next to the code, only for logic that can fail quietly.
@@ -72,13 +65,12 @@ Both `stages/sources` and `stages/researcher` need this. Putting it in each stag
 
 ## 6. Open questions
 
-1. Where does the "fetch through the store" helper live (section 4)?
-2. Is `lib/db` one thing (connection, schema, page store) or two (`lib/db` and `lib/store`)? One for now; split when it grows.
-3. Should the page store keep old versions of a page when it is fetched again (history for the checker), or overwrite? Evidence suggests keep them; simplicity suggests overwrite.
-4. Does the feed parser stay inside `stages/sources`, or become its own stage-like folder? Inside for now.
+1. Is `lib/db` one thing (connection, migrations, repositories) or two? One for now; split when it grows.
+2. Does the feed parser stay inside `stages/sources`, or become its own stage-like folder? Inside for now.
+
+Decided: the page store keeps old copies of a page (history, for the checker). It has no freshness or cache logic.
 
 ## 7. Changes this causes elsewhere
 
 - `01_design.md` section 3, "When data is saved": the Fetcher no longer saves pages. The page store does.
-- `01_design.md` section 10, item 1 ("fetcher with cache and robots check"): the fetcher has robots and throttle; the cache lives in the page store.
-- README structure: add `lib/pages.py` if question 1 is answered as recommended.
+- `01_design.md` section 10, item 1 ("fetcher with cache and robots check"): the fetcher has the robots check only. There is no cache and no throttle.

@@ -14,7 +14,7 @@ One run goes left to right: the user starts it, code downloads and parses four R
 
 ## Rules
 
-- Public web only, read only, no logins. Respects robots.txt, one request per second per host, every page cached.
+- Public web only, read only, no logins. Respects robots.txt, honest user agent, no crawling (a few requests per run), every downloaded page saved.
 - No LinkedIn or X automation. Those enter only by pasting text.
 - Every claim in a draft must trace to a saved page.
 - Honest results: real numbers and known failures will go in a case study and a LOG.md.
@@ -46,8 +46,8 @@ kinfolk/
 │   │   └── lead.py  fact.py  draft.py  check.py  status.py
 │   ├── lib/                # shared tools used by any stage
 │   │   ├── llm/            # the single place that calls the LLM
-│   │   ├── db/             # SQLite and saved pages
-│   │   └── http/           # fetcher: robots.txt, rate limit, cache
+│   │   ├── db/             # SQLite: migrations, items, pages
+│   │   └── http/           # fetcher: honest user agent, robots.txt
 │   └── stages/             # one folder per step in the diagram
 │       ├── sources/        # fetch and parse feeds and pages
 │       ├── picker/         # Lead Picker
@@ -56,7 +56,7 @@ kinfolk/
 │       ├── checker/        # Checker
 │       └── report/         # digest and Telegram cards
 ├── evals/                  # labeled sets and scoring scripts, per stage
-├── data/                   # gitignored: SQLite database, saved pages
+├── data/                   # gitignored: the SQLite database
 ├── docs/   assets/   LOG.md   README.md   pyproject.toml
 ```
 

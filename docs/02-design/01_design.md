@@ -12,7 +12,7 @@ Positioning: this is proof of work, not a product that beats chat. The unique pa
 
 ## 2. Hard rules
 
-- Read-only public web. No logins. Respect robots.txt, one request per second per host, honest User-Agent, cache every page.
+- Read-only public web. No logins. Respect robots.txt, honest User-Agent, no crawling (a few requests per run), save every downloaded page.
 - The system never contacts anyone. The user sends every message. Telegram buttons approve, edit, skip, or copy-and-mark-sent. They never send to a founder.
 - No LinkedIn or X automation. They enter only through manual capture (the user pastes or saves text).
 - Public company information only. No personal emails or phone numbers. "Way to approach" means a public contact page, a company address, or a channel note.
@@ -38,7 +38,7 @@ The diagram reads left to right, top to bottom. It starts at the User (START) an
 | Code | Plain code with no model: agent CLI, Fetcher, Parser, Digest, Telegram bot, and the Local store |
 | Public internet | Read-only public sources: RSS feeds (4 feeds, one source type) and company websites |
 
-The dashed "User's Mac" box covers the Agents and Code lanes. Nothing inside it accepts inbound connections; it only makes outbound calls. The Local store (SQLite plus saved pages on disk) is read and written by every step.
+The dashed "User's Mac" box covers the Agents and Code lanes. Nothing inside it accepts inbound connections; it only makes outbound calls. The Local store (one SQLite file, including every downloaded page) is read and written by every step.
 
 ### Steps
 
@@ -49,7 +49,7 @@ The dashed "User's Mac" box covers the Agents and Code lanes. Nothing inside it 
 5. Lead Picker (small LLM) keeps only items that are real funding news for a fitting company.
 6. Picked leads go to the Researcher.
 7. The Researcher asks the Fetcher for the company's about, careers and press pages.
-8. HTTPS GET to the company sites. Pages are saved to disk.
+8. HTTPS GET to the company sites. Pages are saved in the Local store.
 9. The Researcher (LLM) builds a fact sheet in which every fact cites a saved page.
 10. The Writer (LLM) drafts a 60 to 80 word message from the fact sheet plus the Profile builder's "user and style" file.
 11. The Checker (LLM) tests each claim against the saved pages. A failed draft goes back to the Writer once; after that it is flagged for the human.
@@ -61,7 +61,7 @@ LLM calls happen in steps 5, 9, 10 and 11 (Haiku for 5, Sonnet for the rest).
 
 ### When data is saved
 
-- Fetcher: every downloaded page and feed file goes to disk; a row notes the URL, time and file path.
+- Fetcher: every downloaded page and feed file is saved by the page store as a row with the URL, time and text. Each download adds a row, so older copies are kept.
 - Parser: `items` rows.
 - Lead Picker: `leads` rows with a reason; skipped items stay in `items`.
 - Researcher: `facts` rows, each tied to a saved page.
@@ -130,7 +130,7 @@ Small model (claude-haiku-5-5) for the Lead Picker. claude-sonnet-5-5 for Resear
 ## 10. One-week scope (about 15 hours)
 
 Order matters; later items are cut first.
-1. Store, fetcher with cache and robots check, RSS adapter, Parser.
+1. Store, fetcher with robots check, RSS adapter, Parser.
 2. Lead Picker with a small labeled set.
 3. Research (company site only) and fact sheets.
 4. Writer and Checker with the retry loop and the seeded-error eval.
