@@ -3,6 +3,7 @@ import logging
 from pydantic import ValidationError
 
 from kinfolk.lib.llm import Llm
+
 from kinfolk.stages.picker.contracts import Verdict
 from kinfolk.stages.picker.judge.prompt import SYSTEM_PROMPT
 

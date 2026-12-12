@@ -2,8 +2,10 @@ import logging
 import sqlite3
 
 from kinfolk.config.sources import Source
+
 from kinfolk.lib.db import save_items
 from kinfolk.lib.http.fetcher import Fetcher
+
 from kinfolk.stages.sources.download import download_feed
 from kinfolk.stages.sources.parser import parse_feed
 

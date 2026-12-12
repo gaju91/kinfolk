@@ -2,10 +2,13 @@ import json
 import logging
 from pathlib import Path
 
-from evals.lead_picker.score import score
 from kinfolk.config.env import env
+
 from kinfolk.lib.llm import Llm
+
 from kinfolk.stages.picker import judge
+
+from evals.lead_picker.score import score
 
 CASES_PATH = Path(__file__).parent / "cases.json"
 

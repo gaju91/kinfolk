@@ -3,8 +3,10 @@ import sqlite3
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from kinfolk.contracts.leads import Lead
+
 from kinfolk.lib.db import get_new_items, save_leads, set_item_status
 from kinfolk.lib.llm import Llm
+
 from kinfolk.stages.picker.judge import judge
 
 log = logging.getLogger(__name__)

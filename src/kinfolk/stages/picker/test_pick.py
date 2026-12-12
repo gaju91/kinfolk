@@ -1,8 +1,10 @@
 from pathlib import Path
 
 from kinfolk.contracts.items import Item
+
 from kinfolk.lib.db import connect, save_items
 from kinfolk.lib.llm import Llm
+
 from kinfolk.stages.picker.pick import pick_leads
 
 

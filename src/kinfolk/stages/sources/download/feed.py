@@ -1,6 +1,7 @@
 import logging
 
 from kinfolk.config.sources import Source
+
 from kinfolk.lib.http.fetcher import Fetcher
 
 log = logging.getLogger(__name__)

@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from kinfolk.contracts.items import Item
+
 from kinfolk.lib.db.connection import connect
 from kinfolk.lib.db.repositories.items import save_items
 
