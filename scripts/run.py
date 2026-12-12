@@ -3,9 +3,9 @@ from pathlib import Path
 
 from kinfolk.config.env import env
 from kinfolk.config.sources import load_sources
-from kinfolk.lib.db import PageStore, connect
+from kinfolk.lib.db import connect
 from kinfolk.lib.http.fetcher import Fetcher
-from kinfolk.stages.sources import download_feeds
+from kinfolk.stages.sources import collect_items
 
 
 def main() -> None:
@@ -14,11 +14,9 @@ def main() -> None:
 
     sources = load_sources().sources
     conn = connect(Path(env.data_dir) / "kinfolk.db")
-    store = PageStore(conn)
-    
     fetcher = Fetcher(env.user_agent)
 
-    download_feeds(sources, fetcher, store)
+    collect_items(sources, fetcher, conn)
 
 
 if __name__ == "__main__":
