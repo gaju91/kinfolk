@@ -1,11 +1,12 @@
 from pathlib import Path
 
 import httpx
+from pydantic import HttpUrl
 
 from kinfolk.config.sources import Source
 from kinfolk.lib.db import PageStore, connect
 from kinfolk.lib.http.fetcher import Fetcher
-from kinfolk.stages.sources.download import download_feeds
+from kinfolk.stages.sources.download.feeds import download_feeds
 
 
 def test_a_failing_feed_is_skipped_and_the_others_are_still_saved(tmp_path: Path):
@@ -19,8 +20,8 @@ def test_a_failing_feed_is_skipped_and_the_others_are_still_saved(tmp_path: Path
     fetcher = Fetcher("kinfolk/0.1", client=httpx.Client(transport=httpx.MockTransport(handler)))
     conn = connect(tmp_path / "test.db")
     sources = [
-        Source(name="Down", type="rss", url="https://down.example.com/feed"),
-        Source(name="Up", type="rss", url="https://up.example.com/feed"),
+        Source(name="Down", type="rss", url=HttpUrl("https://down.example.com/feed")),
+        Source(name="Up", type="rss", url=HttpUrl("https://up.example.com/feed")),
     ]
 
     download_feeds(sources, fetcher, PageStore(conn))

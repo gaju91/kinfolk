@@ -26,3 +26,8 @@ testpaths = ["src"]
 dev = [
     "pytest>=9.2.0",
 ]
+
+[tool.pyright]
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"
