@@ -5,12 +5,6 @@ CREATE TABLE items (
     source TEXT NOT NULL,
     summary TEXT NOT NULL,
     published TEXT,
-    fetched_at TEXT NOT NULL
-);
-
-CREATE TABLE pages (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    url TEXT NOT NULL,
     fetched_at TEXT NOT NULL,
-    body TEXT NOT NULL
+    status TEXT NOT NULL DEFAULT 'new'
 );

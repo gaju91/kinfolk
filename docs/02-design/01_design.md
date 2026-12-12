@@ -8,7 +8,7 @@ Contacting about 10 Saudi/UAE startup founders with a specific, accurate, person
 
 Long-term idea: a configurable networking system where a user describes who they want to meet and where to look. First use: Saudi/UAE startup founders, for the author's own outreach.
 
-Positioning: this is proof of work, not a product that beats chat. The unique part is grounding (every claim traced to a saved page), memory (leads, status, follow-ups) and measurement (evals, cost per lead).
+Positioning: this is proof of work, not a product that beats chat. The unique part is grounding (every claim traced to an exact quote from a company page), memory (leads, status, follow-ups) and measurement (evals, cost per lead).
 
 ## 2. Hard rules
 
@@ -38,7 +38,7 @@ The diagram reads left to right, top to bottom. It starts at the User (START) an
 | Code | Plain code with no model: agent CLI, Fetcher, Parser, Digest, Telegram bot, and the Local store |
 | Public internet | Read-only public sources: RSS feeds (4 feeds, one source type) and company websites |
 
-The dashed "User's Mac" box covers the Agents and Code lanes. Nothing inside it accepts inbound connections; it only makes outbound calls. The Local store (one SQLite file, including every downloaded page) is read and written by every step.
+The dashed "User's Mac" box covers the Agents and Code lanes. Nothing inside it accepts inbound connections; it only makes outbound calls. The Local store (one SQLite file) is read and written by every step.
 
 ### Steps
 
@@ -49,10 +49,10 @@ The dashed "User's Mac" box covers the Agents and Code lanes. Nothing inside it 
 5. Lead Picker (small LLM) keeps only items that are real funding news for a fitting company.
 6. Picked leads go to the Researcher.
 7. The Researcher asks the Fetcher for the company's about, careers and press pages.
-8. HTTPS GET to the company sites. Pages are saved in the Local store.
-9. The Researcher (LLM) builds a fact sheet in which every fact cites a saved page.
+8. HTTPS GET to the company sites. The page text is read once and not saved.
+9. The Researcher (LLM) builds a fact sheet in which every fact carries an exact quote and its source URL. Plain code checks the quote appears in the page.
 10. The Writer (LLM) drafts a 60 to 80 word message from the fact sheet plus the Profile builder's "user and style" file.
-11. The Checker (LLM) tests each claim against the saved pages. A failed draft goes back to the Writer once; after that it is flagged for the human.
+11. The Checker (LLM) tests each claim against the fact sheet. A failed draft goes back to the Writer once; after that it is flagged for the human.
 12. The Digest (markdown and CSV) is built and the Telegram bot makes one card per lead.
 13. The bot sends cards to the Telegram Bot API over HTTPS and polls it for button taps (the Mac makes the calls out; nothing comes in).
 14. The Bot API pushes cards to the Telegram app. The user reviews, approves, edits or skips, then sends the message to the founder by hand (END). The agent never contacts anyone.
@@ -61,10 +61,10 @@ LLM calls happen in steps 5, 9, 10 and 11 (Haiku for 5, Sonnet for the rest).
 
 ### When data is saved
 
-- Fetcher: every downloaded page and feed file is saved by the page store as a row with the URL, time and text. Each download adds a row, so older copies are kept.
-- Parser: `items` rows.
-- Lead Picker: `leads` rows with a reason; skipped items stay in `items`.
-- Researcher: `facts` rows, each tied to a saved page.
+- Fetcher: saves nothing. Downloaded text is used and dropped.
+- Parser: `items` rows, with `status` new.
+- Lead Picker: `leads` rows with a reason, and sets `items.status` to picked or skipped. Skipped items stay in `items` so they are not judged again.
+- Researcher: `facts` rows: the claim, the exact quote, the source URL and the date.
 - Writer and Checker: `drafts` and `checks` rows. A retry adds a new draft row, so both versions are kept.
 - Telegram buttons: lead status changes (new, drafted, approved, sent, replied, closed). Only the user changes status.
 
@@ -72,15 +72,15 @@ LLM calls happen in steps 5, 9, 10 and 11 (Haiku for 5, Sonnet for the rest).
 
 | # | Component | Type | What it does | What can go wrong | How it is evaluated |
 |---|---|---|---|---|---|
-| 1 | Fetcher and Parser | code | Downloads configured feeds and parses them into a standard Item row (title, link, date, source, summary). Saves raw responses. | Feed breaks, blocked host, duplicates | Fixtures of saved feeds; dedupe test |
+| 1 | Fetcher and Parser | code | Downloads configured feeds and parses them into a standard Item row (title, link, date, source, summary). | Feed breaks, blocked host, duplicates | Fixtures of saved feeds; dedupe test |
 | 2 | Lead Picker | LLM (small) | Decides if an item is real funding news for a company that fits the profile; extracts company name and country | Wrong company, non-news, duplicates of one round | Labeled set of 40 headlines: precision and recall |
-| 3 | Researcher | fetch plus LLM | Fetches company site, about, careers, press pages; builds a fact sheet where each fact cites a saved page | JS-only sites, thin pages, wrong entity | Hand-checked fact sheets for 10 companies |
+| 3 | Researcher | fetch plus LLM | Fetches company site, about, careers, press pages; builds a fact sheet where each fact has an exact quote and a URL | JS-only sites, thin pages, wrong entity | Hand-checked fact sheets for 10 companies |
 | 4 | Profile builder | LLM, runs rarely | Reads the author's site and pasted or exported profile text; writes a "me" file and style notes from 5 to 10 writing samples | Overclaiming skills | Author reads and corrects it once |
 | 5 | Writer | LLM (larger) | Drafts a 60 to 80 word message using only the fact sheet and the me file | Invented detail, generic tone | Edit rate by author; style check |
-| 6 | Checker | LLM (larger) | Splits the draft into claims, tests each against saved pages, returns pass or fail per claim. One retry to the writer. | Misses a wrong claim, rejects a right one | Seeded bad drafts: catch rate and false alarm rate |
+| 6 | Checker | LLM (larger) | Splits the draft into claims, tests each against the fact sheet, returns pass or fail per claim. One retry to the writer. | Misses a wrong claim, rejects a right one | Seeded bad drafts: catch rate and false alarm rate |
 | 7 | Digest and Telegram bot | code | Builds a markdown and CSV digest from the database; sends it and a card per lead | Bot setup, message length | Manual; snapshot tests |
 | 8 | Local store | SQLite plus files | items, leads, facts, drafts, checks, status | Schema churn | Tests on state transitions |
-| 9 | Capture | code | Accepts pasted or saved text (LinkedIn, X, anything) as a saved page | User pastes wrong thing | Manual |
+| 9 | Capture | code | Accepts pasted or saved text (LinkedIn, X, anything) and turns it into facts the same way | User pastes wrong thing | Manual |
 
 Lead status: new, drafted, approved, sent, replied, closed. Follow-up = sent more than N days ago with no reply. The user sets status; the agent never learns it from anywhere else.
 
@@ -102,7 +102,7 @@ Week-1 feeds: Wamda, TechCrunch, Flat6Labs, Misk. Google News was dropped becaus
 
 ## 6. Data flow
 
-fetch -> parse -> items -> lead picker -> leads -> researcher (pages saved, facts stored) -> write -> check -> (retry once) -> digest -> Telegram -> user marks status.
+fetch -> parse -> items -> lead picker -> leads -> researcher (facts stored with exact quotes) -> write -> check -> (retry once) -> digest -> Telegram -> user marks status.
 Every stage reads saved data, never the network, except Fetch and Research. Any stage can re-run alone.
 
 ## 7. Evals and the case study
@@ -142,7 +142,7 @@ Order matters; later items are cut first.
 ## 11. Definition of done
 
 - 10 real leads run through end to end, each with a draft the author would actually send after review.
-- Every claim in a shipped draft traces to a saved page.
+- Every claim in a shipped draft traces to an exact quote from a company page.
 - Case study numbers are real and the failures are listed.
 - README is honest about scope: RSS and company pages shipped, the rest are slots.
 - No secrets or private founder details in the repo.

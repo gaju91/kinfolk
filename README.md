@@ -10,13 +10,13 @@ Kinfolk is a configurable networking agent: describe who you want to meet and wh
 
 ## How it works
 
-One run goes left to right: the user starts it, code downloads and parses four RSS feeds, an LLM picks real funding-news leads, another fetches and reads each company's public pages into a fact sheet, a writer drafts a short message, a checker tests every claim against the saved pages, and Telegram cards go to the user's phone. The user reviews and sends every message by hand. The agent never contacts anyone.
+One run goes left to right: the user starts it, code downloads and parses four RSS feeds, an LLM picks real funding-news leads, another fetches and reads each company's public pages into a fact sheet, a writer drafts a short message, a checker tests every claim against the fact sheet, and Telegram cards go to the user's phone. The user reviews and sends every message by hand. The agent never contacts anyone.
 
 ## Rules
 
 - Public web only, read only, no logins. Respects robots.txt, honest user agent, no crawling (a few requests per run), every downloaded page saved.
 - No LinkedIn or X automation. Those enter only by pasting text.
-- Every claim in a draft must trace to a saved page.
+- Every claim in a draft must trace to an exact quote on a company page.
 - Honest results: real numbers and known failures will go in a case study and a LOG.md.
 
 ## Stack (planned)
@@ -46,7 +46,7 @@ kinfolk/
 │   │   └── lead.py  fact.py  draft.py  check.py  status.py
 │   ├── lib/                # shared tools used by any stage
 │   │   ├── llm/            # the single place that calls the LLM
-│   │   ├── db/             # SQLite: migrations, items, pages
+│   │   ├── db/             # SQLite: migrations, items
 │   │   └── http/           # fetcher: honest user agent, robots.txt
 │   └── stages/             # one folder per step in the diagram
 │       ├── sources/        # fetch and parse feeds and pages

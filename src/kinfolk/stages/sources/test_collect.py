@@ -30,5 +30,4 @@ def test_a_failing_feed_is_skipped_and_the_others_are_still_collected(tmp_path: 
 
     collect_items(sources, fetcher, conn)
 
-    assert conn.execute("SELECT url FROM pages").fetchall() == [("https://up.example.com/feed",)]
-    assert conn.execute("SELECT source, title FROM items").fetchall() == [("Up", "Acme raises $4M")]
+    assert conn.execute("SELECT source, title, status FROM items").fetchall() == [("Up", "Acme raises $4M", "new")]
