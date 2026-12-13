@@ -68,3 +68,28 @@ def save_research(conn: sqlite3.Connection, research: Research) -> None:
         ),
     )
     conn.commit()
+
+
+def get_researched_leads(conn: sqlite3.Connection) -> list[Lead]:
+    rows = conn.execute(
+        "SELECT id, verdict, company, country, reason, source, title, link, summary,"
+        " website, facts, contacts FROM leads WHERE status = 'researched'"
+    ).fetchall()
+
+    return [
+        Lead(
+            id=id,
+            verdict=verdict,
+            company=company,
+            country=country,
+            reason=reason,
+            source=source,
+            title=title,
+            link=link,
+            summary=summary,
+            website=website,
+            facts=TypeAdapter(list[Fact]).validate_json(facts),
+            contacts=TypeAdapter(list[Contact]).validate_json(contacts),
+        )
+        for id, verdict, company, country, reason, source, title, link, summary, website, facts, contacts in rows
+    ]
