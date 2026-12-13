@@ -13,6 +13,7 @@ from kinfolk.lib.llm import Llm
 
 # Stages: the pipeline steps
 from kinfolk.stages.picker import pick_leads
+from kinfolk.stages.researcher import research_leads
 from kinfolk.stages.sources import collect_items
 
 
@@ -28,6 +29,7 @@ def main() -> None:
 
     collect_items(sources, fetcher, conn)
     pick_leads(llm, env.picker_model, conn)
+    research_leads(llm, env.researcher_model, fetcher, conn)
 
 
 if __name__ == "__main__":
