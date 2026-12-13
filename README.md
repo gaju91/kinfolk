@@ -4,9 +4,11 @@
 
 Kinfolk is a configurable networking agent: describe who you want to meet and where to look; it finds targets from public sources, researches them, drafts a message and fact-checks it.
 
-**Status: design only. Nothing is built yet.** First use is research for Saudi and UAE startup founders, as a one-week proof-of-work project.
+**Status: steps 1 to 3 are built and tested** (sources, lead picker, researcher); the writer, checker, digest and Telegram bot are next. First use is research for Saudi and UAE startup founders, as a one-week proof-of-work project.
 
-![Architecture](docs/02-design/architecture.png)
+![Kinfolk pipeline: built steps are green, planned steps are dashed](docs/02-design/architecture.svg)
+
+*Open [the diagram](docs/02-design/architecture.svg) directly in a browser to hover and click each node for details.*
 
 ## How it works
 
@@ -14,7 +16,7 @@ One run goes left to right: the user starts it, code downloads and parses four R
 
 ## Rules
 
-- Public web only, read only, no logins. Respects robots.txt, honest user agent, no crawling (a few requests per run), every downloaded page saved.
+- Public web only, read only, no logins. Respects robots.txt, honest user agent, no crawling (a few requests per run). Pages are read once and dropped; only exact quotes are kept.
 - No LinkedIn or X automation. Those enter only by pasting text.
 - Every claim in a draft must trace to an exact quote on a company page.
 - Honest results: real numbers and known failures will go in a case study and a LOG.md.
