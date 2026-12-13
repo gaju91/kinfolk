@@ -6,6 +6,10 @@ from pydantic import BaseModel, Field
 from kinfolk.contracts.contacts import Contact
 from kinfolk.contracts.facts import Fact
 
+# The start of the funding news is enough to say why now; the full article would pull a
+# draft away from the website facts.
+NEWS_CHARS = 600
+
 
 class Lead(BaseModel):
     id: str
@@ -23,3 +27,7 @@ class Lead(BaseModel):
     website: str | None = None
     facts: list[Fact] = []
     contacts: list[Contact] = []
+
+    @property
+    def news(self) -> str:
+        return self.summary[:NEWS_CHARS]

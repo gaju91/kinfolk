@@ -14,9 +14,6 @@ log = logging.getLogger(__name__)
 
 MIN_WORDS, MAX_WORDS = 50, 100
 
-# The start of the news is enough to say why now; the rest would pull the draft away from the facts.
-NEWS_CHARS = 600
-
 
 def write_draft(llm: Llm, model: str, lead: Lead, about_me: str, style: str) -> Draft:
     """Drafts a first message to the lead's founder. Raises ValueError if the reply cannot be
@@ -25,7 +22,7 @@ def write_draft(llm: Llm, model: str, lead: Lead, about_me: str, style: str) -> 
     facts = "\n".join(f"F{i}. {fact.claim} (\"{fact.quote}\")" for i, fact in enumerate(lead.facts, 1))
     prompt = (
         f"About me:\n{about_me}\n\n{style}\n\n"
-        f"Company: {lead.company}\nFunding news: {lead.summary[:NEWS_CHARS]}\n\nFacts:\n{facts or 'none'}"
+        f"Company: {lead.company}\nFunding news: {lead.news}\n\nFacts:\n{facts or 'none'}"
     )
     reply = llm.ask(model, SYSTEM_PROMPT, [{"role": "user", "content": prompt}]).content or ""
     start, end = reply.find("{"), reply.rfind("}") + 1
