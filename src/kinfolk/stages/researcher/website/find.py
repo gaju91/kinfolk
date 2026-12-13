@@ -14,12 +14,13 @@ COUNTRY_ENDINGS = {"UAE": "ae", "Saudi Arabia": "sa"}
 COMMON_ENDINGS = ["com", "co", "io", "ai"]
 PAGE_CHARS = 3000
 
+
 def find_website(
     llm: Llm, model: str, fetcher: Fetcher, company: str, country: str | None, summary: str
 ) -> str | None:
     candidates = _from_model(llm, model, company, country) + _from_name(company, country)
 
-    for url in candidates:
+    for url in _with_www(candidates):
         if _is_company_site(llm, model, fetcher, url, company, summary):
             return url
 
@@ -31,7 +32,9 @@ def find_website(
 def _from_model(llm: Llm, model: str, company: str, country: str | None) -> list[str]:
     where = f", a startup based in {country}" if country else ""
     prompt = f"{company}{where}."
-    reply = (llm.ask(model, SYSTEM_PROMPT, [{"role": "user", "content": prompt}]).content or "").strip()
+    reply = (
+        llm.ask(model, SYSTEM_PROMPT, [{"role": "user", "content": prompt}]).content or ""
+    ).strip()
 
     return [reply] if reply.startswith("http") else []
 
@@ -41,6 +44,20 @@ def _from_name(company: str, country: str | None) -> list[str]:
     endings = [e for e in [COUNTRY_ENDINGS.get(country or "")] if e] + COMMON_ENDINGS
 
     return [f"https://{name}.{ending}" for ending in endings]
+
+
+def _with_www(urls: list[str]) -> list[str]:
+    """Some sites only answer on www., so each address is followed by its www. form."""
+    result = []
+
+    for url in urls:
+        www = url.replace("://", "://www.", 1)
+
+        for candidate in [url] if "://www." in url else [url, www]:
+            if candidate not in result:
+                result.append(candidate)
+
+    return result
 
 
 def _is_company_site(
