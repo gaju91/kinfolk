@@ -3,8 +3,8 @@ from typing import Any
 
 from pydantic import ValidationError
 
+from kinfolk.contracts.contacts import Contact
 from kinfolk.contracts.facts import Fact
-from kinfolk.contracts.research import Contact
 
 from kinfolk.lib.html import contact_links, is_same_site, page_text, same_site_links, squash
 from kinfolk.lib.http.fetcher import Fetcher

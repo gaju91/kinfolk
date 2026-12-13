@@ -20,5 +20,8 @@ CREATE TABLE leads (
     link TEXT NOT NULL,
     summary TEXT NOT NULL,
     created_at TEXT NOT NULL,
-    status TEXT NOT NULL DEFAULT 'new'
+    status TEXT NOT NULL DEFAULT 'new',
+    website TEXT,
+    facts TEXT NOT NULL DEFAULT '[]',
+    contacts TEXT NOT NULL DEFAULT '[]'
 );

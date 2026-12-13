@@ -1,3 +1,7 @@
-from kinfolk.lib.db.repositories.leads.repository import save_leads
+from kinfolk.lib.db.repositories.leads.repository import (
+    get_unresearched_leads,
+    save_leads,
+    save_research,
+)
 
-__all__ = ["save_leads"]
+__all__ = ["get_unresearched_leads", "save_leads", "save_research"]

@@ -64,7 +64,7 @@ LLM calls happen in steps 5, 9, 10 and 11 (Haiku for 5, Sonnet for the rest).
 - Fetcher: saves nothing. Downloaded text is used and dropped.
 - Parser: `items` rows, with `status` new.
 - Lead Picker: `leads` rows with a reason, and sets `items.status` to picked or skipped. Skipped items stay in `items` so they are not judged again.
-- Researcher: `facts` rows (the claim, the exact quote, the source URL and the date) and `contacts` rows (kind, exact value, company or person, the page it came from).
+- Researcher: fills the lead's own row: `website`, `facts` (the claim, the exact quote, the source URL and the date), `contacts` (kind, exact value, company or person, the page it came from), and sets the lead's `status` from `new` to `researched`. The lists are stored as JSON in the `leads` table.
 - Writer and Checker: `drafts` and `checks` rows. A retry adds a new draft row, so both versions are kept.
 - Telegram buttons: lead status changes (new, drafted, approved, sent, replied, closed). Only the user changes status.
 

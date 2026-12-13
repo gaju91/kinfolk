@@ -1,4 +1,11 @@
 from kinfolk.lib.db.repositories.items import get_new_items, save_items, set_item_status
-from kinfolk.lib.db.repositories.leads import save_leads
+from kinfolk.lib.db.repositories.leads import get_unresearched_leads, save_leads, save_research
 
-__all__ = ["get_new_items", "save_items", "save_leads", "set_item_status"]
+__all__ = [
+    "get_new_items",
+    "get_unresearched_leads",
+    "save_items",
+    "save_leads",
+    "save_research",
+    "set_item_status",
+]
