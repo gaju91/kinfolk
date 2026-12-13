@@ -19,4 +19,12 @@ Recording facts:
 - Skip menus, cookie notices, legal text and vague marketing. Use only the page text, never
   outside knowledge.
 
+Recording contacts:
+- After reading a page, call add_contacts once with the contact details published on it: emails,
+  phone numbers, WhatsApp numbers, and LinkedIn or X links. The page shows its contact links.
+- Copy each value exactly as the page shows it. A value that is not on the page is rejected.
+- Mark owner "company" for the company's own contacts. Mark owner "person" only when the page
+  ties the contact to a named person, and put the name in "person".
+- Never guess or build an address, such as first@company.com. Record only what is published.
+
 When you have read the useful pages, or the site has nothing more, call finish."""

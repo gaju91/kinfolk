@@ -14,7 +14,9 @@ class FakeFetcher(Fetcher):
     def fetch(self, url: str) -> FetchResult:
         self.fetched.append(url)
 
-        return FetchResult(url, 200, '<p>About us</p><a href="/contact">Contact</a>')
+        return FetchResult(
+            url, 200, '<p>About us</p><a href="/contact">Contact</a><a href="mailto:hello@ziina.com">Mail</a>'
+        )
 
 
 def call(name: str, arguments: str = "{}"):
@@ -72,3 +74,20 @@ def test_a_fact_whose_quote_is_not_on_the_page_is_rejected():
     )
 
     assert [f.claim for f in tools.facts] == ["Ziina has an about page."]
+
+
+def test_a_contact_that_is_not_on_the_page_is_rejected():
+    tools = ResearchTools(FakeFetcher(), "https://ziina.com")
+    tools.fetch_page("https://ziina.com")
+
+    tools.add_contacts(
+        "https://ziina.com",
+        [
+            {"kind": "email", "value": "hello@ziina.com", "owner": "company"},
+            {"kind": "email", "value": "faisal@ziina.com", "owner": "person", "person": "Faisal Toukan"},
+            {"kind": "email", "value": "hello@ziina.c", "owner": "company"},
+            {"kind": "email", "value": "hello@ziina.com", "owner": "company"},
+        ],
+    )
+
+    assert [c.value for c in tools.contacts] == ["hello@ziina.com"]

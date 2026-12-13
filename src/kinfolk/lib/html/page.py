@@ -26,6 +26,18 @@ def same_site_links(html: str, page_url: str) -> list[str]:
     return list(links)
 
 
+CONTACT_LINK = re.compile(
+    r"(?i)^(mailto:|tel:|https?://(www\.)?(wa\.me|api\.whatsapp\.com|linkedin\.com|x\.com|twitter\.com))"
+)
+
+
+def contact_links(html: str) -> list[str]:
+    """Email, phone, WhatsApp, LinkedIn and X links on the page, without repeats."""
+    hrefs = re.findall(r"""(?i)<a\b[^>]*?\bhref=["']([^"']+)["']""", html)
+
+    return list(dict.fromkeys(unescape(h).strip() for h in hrefs if CONTACT_LINK.match(h.strip())))
+
+
 def is_same_site(url: str, other: str) -> bool:
     return _host(url) == _host(other)
 

@@ -51,6 +51,7 @@ def research_lead(
         lead_id=lead_id,
         website=website,
         facts=tools.facts,
+        contacts=tools.contacts,
         pages_read=tools.pages_read,
         stopped_because=stopped_because,
     )
