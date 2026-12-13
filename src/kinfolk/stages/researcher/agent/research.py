@@ -15,7 +15,7 @@ log = logging.getLogger(__name__)
 MAX_TURNS = 8
 
 
-def research_lead(
+def research_company(
     llm: Llm, model: str, fetcher: Fetcher, lead_id: str, company: str, website: str
 ) -> Research:
     tools = ResearchTools(fetcher, website)

@@ -3,7 +3,7 @@ from types import SimpleNamespace
 from kinfolk.lib.http.fetcher import Fetcher, FetchResult
 from kinfolk.lib.llm import Llm
 
-from kinfolk.stages.researcher.agent.research import research_lead
+from kinfolk.stages.researcher.agent.research import research_company
 from kinfolk.stages.researcher.agent.tools import ResearchTools
 
 
@@ -55,7 +55,7 @@ def test_the_loop_reads_the_pages_the_model_asks_for_and_stops_on_finish():
         ]
     )
 
-    result = research_lead(llm, "any/model", fetcher, "lead1", "Ziina", "https://ziina.com")
+    result = research_company(llm, "any/model", fetcher, "lead1", "Ziina", "https://ziina.com")
 
     assert result.pages_read == ["https://ziina.com", "https://ziina.com/contact"]
     assert result.stopped_because == "finished"

@@ -9,7 +9,7 @@ from kinfolk.lib.db import get_unresearched_leads, save_research
 from kinfolk.lib.http.fetcher import Fetcher
 from kinfolk.lib.llm import Llm
 
-from kinfolk.stages.researcher.agent import research_lead
+from kinfolk.stages.researcher.agent import research_company
 from kinfolk.stages.researcher.website import find_website
 
 log = logging.getLogger(__name__)
@@ -54,4 +54,4 @@ def _research_one(llm: Llm, model: str, fetcher: Fetcher, lead: Lead) -> Researc
     if website is None:
         return Research(lead_id=lead.id, stopped_because="no site found")
 
-    return research_lead(llm, model, fetcher, lead.id, lead.company or "", website)
+    return research_company(llm, model, fetcher, lead.id, lead.company or "", website)
