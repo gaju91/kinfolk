@@ -1,31 +1,26 @@
 import logging
 import re
 
+from kinfolk.lib.html import page_text
 from kinfolk.lib.http.fetcher import Fetcher
 from kinfolk.lib.llm import Llm
 
-from kinfolk.stages.researcher.website.prompt import SYSTEM_PROMPT
+from kinfolk.stages.researcher.website.prompt import SAME_COMPANY_PROMPT, SYSTEM_PROMPT
 
 log = logging.getLogger(__name__)
 
 # Domain endings to try for a country, before the common ones.
 COUNTRY_ENDINGS = {"UAE": "ae", "Saudi Arabia": "sa"}
 COMMON_ENDINGS = ["com", "co", "io", "ai"]
-
-# Words on a company's own page that show it is in this country.
-COUNTRY_WORDS = {
-    "UAE": ["uae", "united arab emirates", "dubai", "abu dhabi"],
-    "Saudi Arabia": ["saudi", "riyadh", "jeddah", "ksa"],
-}
-
+PAGE_CHARS = 3000
 
 def find_website(
-    llm: Llm, model: str, fetcher: Fetcher, company: str, country: str | None
+    llm: Llm, model: str, fetcher: Fetcher, company: str, country: str | None, summary: str
 ) -> str | None:
     candidates = _from_model(llm, model, company, country) + _from_name(company, country)
 
     for url in candidates:
-        if _is_company_site(fetcher, url, company, country):
+        if _is_company_site(llm, model, fetcher, url, company, summary):
             return url
 
     log.info("No website found for %s", company)
@@ -35,7 +30,8 @@ def find_website(
 
 def _from_model(llm: Llm, model: str, company: str, country: str | None) -> list[str]:
     where = f", a startup based in {country}" if country else ""
-    reply = llm.ask(model, SYSTEM_PROMPT, f"{company}{where}.").strip()
+    prompt = f"{company}{where}."
+    reply = (llm.ask(model, SYSTEM_PROMPT, [{"role": "user", "content": prompt}]).content or "").strip()
 
     return [reply] if reply.startswith("http") else []
 
@@ -47,19 +43,21 @@ def _from_name(company: str, country: str | None) -> list[str]:
     return [f"https://{name}.{ending}" for ending in endings]
 
 
-def _is_company_site(fetcher: Fetcher, url: str, company: str, country: str | None) -> bool:
+def _is_company_site(
+    llm: Llm, model: str, fetcher: Fetcher, url: str, company: str, summary: str
+) -> bool:
     page = fetcher.fetch(url)
 
     if page.status != 200:
         return False
 
-    text = page.body.lower()
+    text = page_text(page.body)
 
-    if company.lower() not in text:
+    if company.lower() not in text.lower():
         return False
 
-    # A different company can share the name, so the page must also name the country.
-    # For a country we have no words for, the name alone has to do.
-    words = COUNTRY_WORDS.get(country or "")
+    # A different company can share the name, so the model compares the page with the news.
+    prompt = f"News summary: {summary}\n\nWebsite homepage text: {text[:PAGE_CHARS]}"
+    reply = llm.ask(model, SAME_COMPANY_PROMPT, [{"role": "user", "content": prompt}]).content or ""
 
-    return words is None or any(word in text for word in words)
+    return reply.strip().upper().startswith("YES")

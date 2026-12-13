@@ -1,4 +1,5 @@
 from pathlib import Path
+from types import SimpleNamespace
 
 from kinfolk.contracts.items import Item
 
@@ -13,16 +14,20 @@ class RecordingLlm(Llm):
         super().__init__()
         self.prompts: list[str] = []
 
-    def ask(self, model: str, system: str, prompt: str, max_tokens: int = 2000) -> str:
+    def ask(self, model, system, messages, tools=None, max_tokens=2000):
+        prompt = messages[0]["content"]
         self.prompts.append(prompt)
 
         if "BAD" in prompt:
             raise RuntimeError("the provider is down")
 
         if "SILQ" in prompt:
-            return '{"verdict": "yes", "company": "SILQ", "country": "Saudi Arabia", "reason": "raised"}'
+            return self._reply('{"verdict": "yes", "company": "SILQ", "country": "Saudi Arabia", "reason": "raised"}')
 
-        return '{"verdict": "no", "reason": "not funding news"}'
+        return self._reply('{"verdict": "no", "reason": "not funding news"}')
+
+    def _reply(self, text: str):
+        return SimpleNamespace(content=text, tool_calls=[])
 
 
 def test_judged_items_are_not_judged_again_on_the_next_run(tmp_path: Path):

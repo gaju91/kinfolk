@@ -12,7 +12,7 @@ log = logging.getLogger(__name__)
 
 def judge(llm: Llm, model: str, source: str, title: str, summary: str) -> Verdict:
     prompt = f"Source: {source}\nTitle: {title}\nSummary: {summary[:600]}"
-    reply = llm.ask(model, SYSTEM_PROMPT, prompt)
+    reply = llm.ask(model, SYSTEM_PROMPT, [{"role": "user", "content": prompt}]).content or ""
 
     start, end = reply.find("{"), reply.rfind("}") + 1
 
