@@ -15,7 +15,7 @@ Positioning: this is proof of work, not a product that beats chat. The unique pa
 - Read-only public web. No logins. Respect robots.txt, honest User-Agent, no crawling (a few requests per run), save every downloaded page.
 - The system never contacts anyone. The user sends every message. Telegram buttons approve, edit, skip, or copy-and-mark-sent. They never send to a founder.
 - No LinkedIn or X automation. They enter only through manual capture (the user pastes or saves text).
-- Public company information only. No personal emails or phone numbers. "Way to approach" means a public contact page, a company address, or a channel note.
+- Only contact details that the company or the person published themselves on a public page. Never guessed (no email patterns), never bought, never scraped from LinkedIn or X. Each contact keeps the page it came from.
 - No code, data or ideas from the author's employers.
 - Secrets live in .env and are never printed or committed.
 - Honesty: real numbers, known failures, a LOG.md.
@@ -50,7 +50,7 @@ The dashed "User's Mac" box covers the Agents and Code lanes. Nothing inside it 
 6. Picked leads go to the Researcher.
 7. The Researcher asks the Fetcher for the company's about, careers and press pages.
 8. HTTPS GET to the company sites. The page text is read once and not saved.
-9. The Researcher (LLM) builds a fact sheet in which every fact carries an exact quote and its source URL. Plain code checks the quote appears in the page.
+9. The Researcher is a short tool-calling loop (about 8 turns, about 5 fetches). The LLM chooses which of the company's own pages to read, and records facts and contacts through tools. Plain code fetches, stays on the company's domain, checks each quote appears in the page, and checks each contact string appears in the page's raw HTML. The result is one `Research` per lead: website, facts, contacts, pages read, and why it stopped.
 10. The Writer (LLM) drafts a 60 to 80 word message from the fact sheet plus the Profile builder's "user and style" file.
 11. The Checker (LLM) tests each claim against the fact sheet. A failed draft goes back to the Writer once; after that it is flagged for the human.
 12. The Digest (markdown and CSV) is built and the Telegram bot makes one card per lead.
@@ -64,7 +64,7 @@ LLM calls happen in steps 5, 9, 10 and 11 (Haiku for 5, Sonnet for the rest).
 - Fetcher: saves nothing. Downloaded text is used and dropped.
 - Parser: `items` rows, with `status` new.
 - Lead Picker: `leads` rows with a reason, and sets `items.status` to picked or skipped. Skipped items stay in `items` so they are not judged again.
-- Researcher: `facts` rows: the claim, the exact quote, the source URL and the date.
+- Researcher: `facts` rows (the claim, the exact quote, the source URL and the date) and `contacts` rows (kind, exact value, company or person, the page it came from).
 - Writer and Checker: `drafts` and `checks` rows. A retry adds a new draft row, so both versions are kept.
 - Telegram buttons: lead status changes (new, drafted, approved, sent, replied, closed). Only the user changes status.
 
@@ -74,7 +74,7 @@ LLM calls happen in steps 5, 9, 10 and 11 (Haiku for 5, Sonnet for the rest).
 |---|---|---|---|---|---|
 | 1 | Fetcher and Parser | code | Downloads configured feeds and parses them into a standard Item row (title, link, date, source, summary). | Feed breaks, blocked host, duplicates | Fixtures of saved feeds; dedupe test |
 | 2 | Lead Picker | LLM (small) | Decides if an item is real funding news for a company that fits the profile; extracts company name and country | Wrong company, non-news, duplicates of one round | Labeled set of 40 headlines: precision and recall |
-| 3 | Researcher | fetch plus LLM | Fetches company site, about, careers, press pages; builds a fact sheet where each fact has an exact quote and a URL | JS-only sites, thin pages, wrong entity | Hand-checked fact sheets for 10 companies |
+| 3 | Researcher | tool-calling LLM loop | Chooses which pages of the company's site to read; records facts (exact quote and URL) and published contacts through tools that code verifies | JS-only sites, thin pages, wrong entity | Hand-checked fact sheets for 10 companies |
 | 4 | Profile builder | LLM, runs rarely | Reads the author's site and pasted or exported profile text; writes a "me" file and style notes from 5 to 10 writing samples | Overclaiming skills | Author reads and corrects it once |
 | 5 | Writer | LLM (larger) | Drafts a 60 to 80 word message using only the fact sheet and the me file | Invented detail, generic tone | Edit rate by author; style check |
 | 6 | Checker | LLM (larger) | Splits the draft into claims, tests each against the fact sheet, returns pass or fail per claim. One retry to the writer. | Misses a wrong claim, rejects a right one | Seeded bad drafts: catch rate and false alarm rate |
@@ -124,7 +124,7 @@ Small model (claude-haiku-5-5) for the Lead Picker. claude-sonnet-5-5 for Resear
 - Checker looks smart but is wrong: validate it against seeded bad drafts before trusting any number.
 - Source blocking or terms: read terms for Wamda, Zawya, Flat6Labs before going public.
 - Competitor overlap: one candidate company may sit near the author's employer's space. Keep any such company out of the sample set and do not use employer ideas.
-- Privacy: store only public company facts. Do not print or store founders' private details.
+- Privacy: store only what the company or person published publicly, with the page it came from. No guessed emails, no bought lists, no scraping of social sites.
 - Scope creep from "multipurpose": keep the profile in config, build one profile.
 
 ## 10. One-week scope (about 15 hours)

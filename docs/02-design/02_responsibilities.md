@@ -38,6 +38,7 @@ Short test for any file: if it mentions funding, leads, founders or a source, it
 | Items, with a `status` of new, skipped or picked | `stages/sources` writes them, `stages/picker` sets the status | `items` |
 | Leads and the reason | `stages/picker` | `leads` |
 | Facts: the claim, the exact quote, the source URL and date | `stages/researcher` | `facts` |
+| Contacts the company or person published, with the page they came from | `stages/researcher` | `contacts` |
 | Drafts and checks | writer and checker stages | `drafts`, `checks` |
 | Lead status | the user, through scripts or Telegram buttons | `leads.status` |
 

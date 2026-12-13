@@ -4,12 +4,9 @@ import re
 from kinfolk.lib.http.fetcher import Fetcher
 from kinfolk.lib.llm import Llm
 
-log = logging.getLogger(__name__)
+from kinfolk.stages.researcher.website.prompt import SYSTEM_PROMPT
 
-ASK_SYSTEM_PROMPT = (
-    "Reply with only the official website URL of the company, or NONE if you do not know it. "
-    "No other text."
-)
+log = logging.getLogger(__name__)
 
 # Domain endings to try for a country, before the common ones.
 COUNTRY_ENDINGS = {"UAE": "ae", "Saudi Arabia": "sa"}
@@ -38,7 +35,7 @@ def find_website(
 
 def _from_model(llm: Llm, model: str, company: str, country: str | None) -> list[str]:
     where = f", a startup based in {country}" if country else ""
-    reply = llm.ask(model, ASK_SYSTEM_PROMPT, f"{company}{where}.").strip()
+    reply = llm.ask(model, SYSTEM_PROMPT, f"{company}{where}.").strip()
 
     return [reply] if reply.startswith("http") else []
 
