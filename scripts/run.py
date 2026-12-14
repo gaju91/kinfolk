@@ -15,12 +15,21 @@ from kinfolk.lib.llm import Llm
 from kinfolk.stages.picker import pick_leads
 from kinfolk.stages.researcher import research_leads
 from kinfolk.stages.sources import collect_items
+from kinfolk.stages.writer import draft_leads
 
 
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
     logging.getLogger("LiteLLM").setLevel(logging.WARNING)
+
+    profile = Path(env.profile_dir)
+    about_me, style = profile / "me.md", profile / "style.md"
+
+    # Checked before any work, so a run never ends with research done and no way to draft.
+    if not about_me.exists() or not style.exists():
+        print(f"Write {about_me} and {style} first: the Writer drafts every message from them.")
+        return
 
     sources = load_sources().sources
     conn = connect(Path(env.data_dir) / "kinfolk.db")
@@ -30,6 +39,9 @@ def main() -> None:
     collect_items(sources, fetcher, conn)
     pick_leads(llm, env.picker_model, conn)
     research_leads(llm, env.researcher_model, fetcher, conn)
+    draft_leads(
+        llm, env.writer_model, env.checker_model, conn, about_me.read_text(), style.read_text()
+    )
 
 
 if __name__ == "__main__":
