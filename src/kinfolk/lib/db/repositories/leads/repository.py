@@ -3,7 +3,9 @@ from collections.abc import Iterable
 
 from pydantic import TypeAdapter
 
+from kinfolk.contracts.checks import Check, Problem
 from kinfolk.contracts.contacts import Contact
+from kinfolk.contracts.drafts import Draft
 from kinfolk.contracts.facts import Fact
 from kinfolk.contracts.leads import Lead
 from kinfolk.contracts.research import Research
@@ -93,3 +95,18 @@ def get_researched_leads(conn: sqlite3.Connection) -> list[Lead]:
         )
         for id, verdict, company, country, reason, source, title, link, summary, website, facts, contacts in rows
     ]
+
+
+def save_draft(conn: sqlite3.Connection, draft: Draft, check: Check) -> None:
+    """A draft that passed the check is 'drafted'. One that failed is 'flagged': a person reads
+    its problems before sending."""
+    conn.execute(
+        "UPDATE leads SET draft = ?, problems = ?, status = ? WHERE id = ?",
+        (
+            draft.model_dump_json(),
+            TypeAdapter(list[Problem]).dump_json(check.problems).decode(),
+            "drafted" if check.passed else "flagged",
+            draft.lead_id,
+        ),
+    )
+    conn.commit()

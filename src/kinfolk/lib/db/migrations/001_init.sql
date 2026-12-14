@@ -23,5 +23,7 @@ CREATE TABLE leads (
     status TEXT NOT NULL DEFAULT 'new',
     website TEXT,
     facts TEXT NOT NULL DEFAULT '[]',
-    contacts TEXT NOT NULL DEFAULT '[]'
+    contacts TEXT NOT NULL DEFAULT '[]',
+    draft TEXT,
+    problems TEXT NOT NULL DEFAULT '[]'
 );
