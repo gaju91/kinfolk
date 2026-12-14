@@ -202,3 +202,7 @@ Rules the layout enforces:
 - [Sources](docs/01-research/01_sources.md): the four feeds and what was skipped or parked, and why
 - [Design](docs/02-design/01_design.md): components, data flow, evals, one-week scope
 - [Responsibilities](docs/02-design/02_responsibilities.md): what each step owns
+
+## License
+
+MIT — see [LICENSE](LICENSE).
