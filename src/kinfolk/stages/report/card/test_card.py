@@ -28,13 +28,13 @@ LEAD = Lead(
 )
 
 
-def test_a_card_puts_the_message_in_a_copy_block_with_its_quote_and_contact():
+def test_a_card_puts_the_message_in_a_copy_block_with_where_to_send_it():
     text = card(LEAD)
 
     assert text.startswith("🟢 <b>Ziina</b>")
     assert "<pre>Ziina is licensed by the Central Bank of the UAE. Would a short call be useful?</pre>" in text
-    assert "“Licensed by the Central Bank of the UAE”" in text
-    assert "hello@ziina.com" in text
+    assert "<code>Reach │</code> hello@ziina.com" in text
+    assert '<a href="https://wamda.com/ziina">t</a>' in text
 
 
 def test_a_flagged_card_says_what_to_fix():
@@ -43,12 +43,12 @@ def test_a_flagged_card_says_what_to_fix():
     text = card(LEAD.model_copy(update={"problems": [problem]}))
 
     assert text.startswith("🟠")
-    assert "Fix before sending" in text and "the quote says something else" in text
+    assert "<code>Fix   │</code> <i>the quote says something else</i>" in text
 
 
 def test_text_from_websites_cannot_break_the_message_markup():
-    lead = LEAD.model_copy(update={"company": "R&D <Labs>", "reason": "a < b"})
+    lead = LEAD.model_copy(update={"company": "R&D <Labs>"})
 
     text = card(lead)
 
-    assert "<b>R&amp;D &lt;Labs&gt;</b>" in text and "a &lt; b" in text
+    assert "<b>R&amp;D &lt;Labs&gt;</b>" in text

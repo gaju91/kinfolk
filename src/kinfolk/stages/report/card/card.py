@@ -4,87 +4,61 @@ from urllib.parse import urlparse
 from kinfolk.contracts.contacts import Contact
 from kinfolk.contracts.leads import Lead
 
-# Telegram's limit for one message.
-MAX_CHARS = 4096
-
-CONTACT_ICONS = {
-    "email": "✉️",
-    "phone": "📞",
-    "whatsapp": "💬",
-    "linkedin": "💼",
-    "x": "𝕏",
-    "contact_form": "📝",
-    "other": "🔗",
+# How each kind of contact link is named on the card.
+LINK_NAMES = {
+    "linkedin": "LinkedIn",
+    "x": "X",
+    "whatsapp": "WhatsApp",
+    "contact_form": "Form",
+    "other": "Link",
 }
 
 
 def card(lead: Lead) -> str:
-    """One lead as a Telegram message in HTML: who it is, the message (tap it to copy), what to fix
-    if it is flagged, who to send it to, and the quote behind each sentence, folded away."""
+    """One lead as a short Telegram message in HTML: the company, a few labelled rows, and the
+    message to send (tap it to copy)."""
     if lead.draft is None:
         raise ValueError(f"{lead.company} has no draft")
 
-    header = f"{'🟠' if lead.problems else '🟢'} <b>{_text(lead.company or '')}</b>"
+    rows = []
 
     if lead.country:
-        header += f"  ·  {_text(lead.country)}"
+        rows.append(("Where", _text(lead.country)))
 
-    parts = [
-        f"{header}\n<i>{_text(lead.reason)}</i>",
-        f"✍️ <b>Message</b>  <i>tap to copy</i>\n<pre>{_text(lead.draft.text)}</pre>",
-    ]
-
-    if lead.problems:
-        fixes = "\n".join(f"• “{_text(p.sentence)}”\n   {_text(p.reason)}" for p in lead.problems)
-        parts.append(f"⚠️ <b>Fix before sending</b>\n{fixes}")
-
-    contacts = "\n".join(_contact_line(c) for c in lead.contacts) or "<i>none published</i>"
-    parts.append(f"📇 <b>Send to</b>\n{contacts}")
-
-    links = [f'<a href="{_attr(lead.link)}">News</a>']
+    # The headline is the link text, so it is clear the link opens that article.
+    rows.append(("News", f'<a href="{_attr(lead.link)}">{_text(_shorten(lead.title))}</a>'))
 
     if lead.website:
-        links.append(f'<a href="{_attr(lead.website)}">{_text(_host(lead.website))}</a>')
+        rows.append(("Site", f'<a href="{_attr(lead.website)}">{_text(_host(lead.website))}</a>'))
 
-    footer = "🔗 " + "  ·  ".join(links)
-    sources = _sources(lead)
-    full = "\n\n".join([*parts, sources, footer])
+    reach = [_contact(c) for c in lead.contacts if _reachable(c)]
+    rows.append(("Reach", " · ".join(reach) or "<i>none published</i>"))
+    rows.extend(("Fix", f"<i>{_text(p.reason)}</i>") for p in lead.problems)
 
-    # The sources are the part to drop if a message is too long for Telegram.
-    return full if len(full) <= MAX_CHARS else "\n\n".join([*parts, footer])
+    status = "🟠" if lead.problems else "🟢"
+    # Labels go in fixed-width code cells, padded to one width, so the values line up as a column.
+    table = "\n".join(f"<code>{label:<5} │</code> {value}" for label, value in rows)
 
-
-def _sources(lead: Lead) -> str:
-    assert lead.draft is not None
-    lines = []
-
-    for sentence in lead.draft.sentences:
-        for source in sentence.sources:
-            if source.startswith("F"):
-                fact = lead.facts[int(source[1:]) - 1]
-                lines.append(
-                    f'{source}  “{_text(fact.quote)}”  <a href="{_attr(fact.url)}">{_text(_host(fact.url))}</a>'
-                )
-            elif source == "news":
-                lines.append("news  the funding news")
-            elif source == "me":
-                lines.append("me  your profile")
-
-    body = "\n".join(dict.fromkeys(lines)) or "none"
-
-    return f"📎 <b>Sources</b>\n<blockquote expandable>{body}</blockquote>"
+    return f"{status} <b>{_text(lead.company or '')}</b>\n\n{table}\n\n<pre>{_text(lead.draft.text)}</pre>"
 
 
-def _contact_line(contact: Contact) -> str:
-    icon = CONTACT_ICONS[contact.kind]
-    who = f"  <i>{_text(contact.person)}</i>" if contact.person else ""
+def _reachable(contact: Contact) -> bool:
+    # A link, an email or a number can take a message. A street address cannot.
+    return contact.value.startswith("http") or contact.kind in ("email", "phone", "whatsapp")
 
+
+def _contact(contact: Contact) -> str:
     if contact.value.startswith("http"):
-        label = _host(contact.value) + urlparse(contact.value).path.rstrip("/")
-        return f'{icon} <a href="{_attr(contact.value)}">{_text(label)}</a>{who}'
+        # A person's link is shown by their name, so it is clear who it reaches.
+        name = contact.person or LINK_NAMES.get(contact.kind, "Link")
+        return f'<a href="{_attr(contact.value)}">{_text(name)}</a>'
 
     # Telegram makes plain emails and phone numbers tappable by itself.
-    return f"{icon} {_text(contact.value)}{who}"
+    return _text(contact.value)
+
+
+def _shorten(text: str, limit: int = 60) -> str:
+    return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
 
 
 def _host(url: str) -> str:
