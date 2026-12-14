@@ -23,11 +23,11 @@
   .pt { font-size: 12.5px; font-weight: 700; fill: #fff; }
   .pl { font-size: 11.5px; fill: #c7cde4; }
 </style>
-<defs><radialGradient id="bg" cx="30%" cy="20%" r="90%"><stop offset="0" stop-color="#1b2040"/><stop offset="1" stop-color="#0c0f1c"/></radialGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#2a3052"/></pattern><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".07"/><stop offset="1" stop-color="#ffffff" stop-opacity=".02"/></linearGradient><linearGradient id="f_run" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a70"/><stop offset="1" stop-color="#ff5a7e"/></linearGradient><linearGradient id="f_http" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b9bff"/><stop offset="1" stop-color="#3d6df2"/></linearGradient><linearGradient id="f_ai" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a77bff"/><stop offset="1" stop-color="#7b4cf0"/></linearGradient><linearGradient id="f_agent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bc8cff"/><stop offset="1" stop-color="#8a5cf5"/></linearGradient><linearGradient id="f_tool" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d6c3"/><stop offset="1" stop-color="#12a99a"/></linearGradient><filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".45"/></filter><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#34d399"/></marker><marker id="ag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#3b4363"/></marker></defs>
+<defs><radialGradient id="bg" cx="30%" cy="20%" r="90%"><stop offset="0" stop-color="#1b2040"/><stop offset="1" stop-color="#0c0f1c"/></radialGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#2a3052"/></pattern><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".07"/><stop offset="1" stop-color="#ffffff" stop-opacity=".02"/></linearGradient><linearGradient id="f_run" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a70"/><stop offset="1" stop-color="#ff5a7e"/></linearGradient><linearGradient id="f_http" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b9bff"/><stop offset="1" stop-color="#3d6df2"/></linearGradient><linearGradient id="f_ai" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a77bff"/><stop offset="1" stop-color="#7b4cf0"/></linearGradient><linearGradient id="f_agent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bc8cff"/><stop offset="1" stop-color="#8a5cf5"/></linearGradient><linearGradient id="f_tool" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d6c3"/><stop offset="1" stop-color="#12a99a"/></linearGradient><linearGradient id="f_tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cc3f5"/><stop offset="1" stop-color="#1e8fcf"/></linearGradient><filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".45"/></filter><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#34d399"/></marker><marker id="ag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#3b4363"/></marker></defs>
 <rect width="1100" height="600" rx="16" fill="url(#bg)"/><rect width="1100" height="600" rx="16" fill="url(#grid)"/>
 <text x="34" y="48" font-size="18" font-weight="700" fill="#fff">Kinfolk</text>
 <text x="108" y="48" class="dim">find the people worth writing to, and say something true</text>
-<g transform="translate(850 38)"><circle cx="4" cy="4" r="4.5" fill="#34d399"/><text x="14" y="8" class="dim">built</text><circle cx="74" cy="4" r="4.5" fill="none" stroke="#566086" stroke-dasharray="2 2"/><text x="84" y="8" class="dim">planned</text></g>
+<g transform="translate(1010 38)"><circle cx="4" cy="4" r="4.5" fill="#34d399"/><text x="14" y="8" class="dim">built</text></g>
 <rect x="432" y="118" width="368" height="432" rx="22" fill="url(#glass)" stroke="#ffffff" stroke-opacity=".12"/>
 <text x="454" y="148" class="gl">RESEARCH</text><text x="778" y="148" class="sub" text-anchor="end">research_leads()</text>
 <path class="halo" d="M112 300 C142.0 300, 142.0 205, 172 205"/>
@@ -38,10 +38,16 @@
 <path class="wire" d="M372 300 C419.5 300, 419.5 300, 467 300" marker-end="url(#ar)"/>
 <path class="halo" d="M537 300 C579.5 300, 579.5 300, 622 300"/>
 <path class="wire" d="M537 300 C579.5 300, 579.5 300, 622 300" marker-end="url(#ar)"/>
-<path class="wire todo" d="M692 300 C767.0 300, 767.0 165, 842 165" marker-end="url(#ag)"/>
-<path class="wire todo" d="M880 197 C880 224.5, 950 224.5, 950 252" marker-end="url(#ag)"/>
-<path class="wire todo" d="M950 322 C950 349.5, 880 349.5, 880 377" marker-end="url(#ag)"/>
-<path class="wire todo" d="M880 447 C880 472.0, 950 472.0, 950 497" marker-end="url(#ag)"/>
+<path class="halo" d="M692 300 C767.0 300, 767.0 165, 842 165"/>
+<path class="wire" d="M692 300 C767.0 300, 767.0 165, 842 165" marker-end="url(#ar)"/>
+<path class="halo" d="M880 197 C880 224.5, 950 224.5, 950 252"/>
+<path class="wire" d="M880 197 C880 224.5, 950 224.5, 950 252" marker-end="url(#ar)"/>
+<path class="halo" d="M950 322 C950 349.5, 880 349.5, 880 377"/>
+<path class="wire" d="M950 322 C950 349.5, 880 349.5, 880 377" marker-end="url(#ar)"/>
+<path class="halo" d="M880 447 C880 472.0, 950 472.0, 950 497"/>
+<path class="wire" d="M880 447 C880 472.0, 950 472.0, 950 497" marker-end="url(#ar)"/>
+<path class="link" d="M984 266 C1080 240, 1080 112, 914 136"/>
+<text class="slabel" x="1058" y="196">rewrite</text><text class="slabel" x="1058" y="209">once</text>
 <path class="link" d="M210 279 C210 307, 210 287, 210 316"/>
 <path class="link" d="M340 374 C340 402, 340 382, 340 411"/>
 <path class="link" d="M505 374 C505 395, 478 375, 478 396"/>
@@ -86,29 +92,33 @@
 <text class="title mid" x="660" y="354" style="">Researcher</text>
 <text class="sub mid" x="660" y="368">research_company()</text>
 </g>
-<g class="node" id="writer" data-id="writer"><title>Writer · planned</title>
-<g class="card"><rect x="848" y="133" width="64" height="64" rx="16" fill="#ffffff" fill-opacity=".03" stroke="#4a5378" stroke-dasharray="5 4" stroke-width="1.5"/><text class="mono" x="880" y="165" style="fill:#5d6890">Wr</text></g>
+<g class="node" id="writer" data-id="writer"><title>Writer · write_draft()</title>
+<rect class="pulse" x="842" y="127" width="76" height="76" rx="20" style="animation-delay:4.0s"/>
+<g class="card"><rect x="848" y="133" width="64" height="64" rx="16" fill="url(#f_ai)" filter="url(#sh)"/><rect x="848" y="133" width="64" height="32" rx="16" fill="#fff" opacity=".10"/><text class="mono" x="880" y="165">Wr</text><circle cx="909" cy="136" r="6" fill="#34d399" stroke="#0c0f1c" stroke-width="2"/></g>
 <rect class="ring" x="845" y="130" width="70" height="70" rx="18"/>
-<text class="title" x="926" y="164" style="fill:#7f88a6">Writer</text>
-<text class="sub" x="926" y="179">planned</text>
+<text class="title" x="926" y="164">Writer</text>
+<text class="sub" x="926" y="179">write_draft()</text>
 </g>
-<g class="node" id="checker" data-id="checker"><title>Checker · planned</title>
-<g class="card"><rect x="918" y="258" width="64" height="64" rx="16" fill="#ffffff" fill-opacity=".03" stroke="#4a5378" stroke-dasharray="5 4" stroke-width="1.5"/><text class="mono" x="950" y="290" style="fill:#5d6890">Ck</text></g>
+<g class="node" id="checker" data-id="checker"><title>Checker · check_draft()</title>
+<rect class="pulse" x="912" y="252" width="76" height="76" rx="20" style="animation-delay:4.6s"/>
+<g class="card"><rect x="918" y="258" width="64" height="64" rx="16" fill="url(#f_ai)" filter="url(#sh)"/><rect x="918" y="258" width="64" height="32" rx="16" fill="#fff" opacity=".10"/><text class="mono" x="950" y="290">Ck</text><circle cx="979" cy="261" r="6" fill="#34d399" stroke="#0c0f1c" stroke-width="2"/></g>
 <rect class="ring" x="915" y="255" width="70" height="70" rx="18"/>
-<text class="title" x="996" y="289" style="fill:#7f88a6">Checker</text>
-<text class="sub" x="996" y="304">planned</text>
+<text class="title" x="996" y="289">Checker</text>
+<text class="sub" x="996" y="304">check_draft()</text>
 </g>
-<g class="node" id="digest" data-id="digest"><title>Digest · planned</title>
-<g class="card"><rect x="848" y="383" width="64" height="64" rx="16" fill="#ffffff" fill-opacity=".03" stroke="#4a5378" stroke-dasharray="5 4" stroke-width="1.5"/><text class="mono" x="880" y="415" style="fill:#5d6890">Dg</text></g>
+<g class="node" id="report" data-id="report"><title>Report · card()</title>
+<rect class="pulse" x="842" y="377" width="76" height="76" rx="20" style="animation-delay:5.2s"/>
+<g class="card"><rect x="848" y="383" width="64" height="64" rx="16" fill="url(#f_run)" filter="url(#sh)"/><rect x="848" y="383" width="64" height="32" rx="16" fill="#fff" opacity=".10"/><text class="mono" x="880" y="415">▤</text><circle cx="909" cy="386" r="6" fill="#34d399" stroke="#0c0f1c" stroke-width="2"/></g>
 <rect class="ring" x="845" y="380" width="70" height="70" rx="18"/>
-<text class="title" x="926" y="414" style="fill:#7f88a6">Digest</text>
-<text class="sub" x="926" y="429">planned</text>
+<text class="title" x="926" y="414">Report</text>
+<text class="sub" x="926" y="429">card()</text>
 </g>
-<g class="node" id="telegram" data-id="telegram"><title>Telegram · planned</title>
-<g class="card"><rect x="918" y="503" width="64" height="64" rx="16" fill="#ffffff" fill-opacity=".03" stroke="#4a5378" stroke-dasharray="5 4" stroke-width="1.5"/><text class="mono" x="950" y="535" style="fill:#5d6890">Tg</text></g>
+<g class="node" id="telegram" data-id="telegram"><title>Telegram · send_report()</title>
+<rect class="pulse" x="912" y="497" width="76" height="76" rx="20" style="animation-delay:5.8s"/>
+<g class="card"><rect x="918" y="503" width="64" height="64" rx="16" fill="url(#f_tg)" filter="url(#sh)"/><rect x="918" y="503" width="64" height="32" rx="16" fill="#fff" opacity=".10"/><text class="mono" x="950" y="535">Tg</text><circle cx="979" cy="506" r="6" fill="#34d399" stroke="#0c0f1c" stroke-width="2"/></g>
 <rect class="ring" x="915" y="500" width="70" height="70" rx="18"/>
-<text class="title" x="996" y="534" style="fill:#7f88a6">Telegram</text>
-<text class="sub" x="996" y="549">planned</text>
+<text class="title" x="996" y="534">Telegram</text>
+<text class="sub" x="996" y="549">send_report()</text>
 </g>
 <g class="subnode" id="s_fetch" data-id="s_fetch"><title>HTTP fetcher</title><circle cx="210" cy="335" r="19" fill="url(#f_http)" filter="url(#sh)"/><circle class="ring" cx="210" cy="335" r="22"/><text class="mono" x="210" y="335" style="font-size:10.5px">GET</text><text class="slabel" x="210" y="369">fetch</text></g>
 <g class="subnode" id="s_ai_pick" data-id="s_ai_pick"><title>AI model</title><circle cx="340" cy="430" r="19" fill="url(#f_ai)" filter="url(#sh)"/><circle class="ring" cx="340" cy="430" r="22"/><text class="mono" x="340" y="430" style="font-size:10.5px">AI</text><text class="slabel" x="340" y="464">model</text></g>
@@ -121,7 +131,7 @@
 <g class="subnode" id="t_finish" data-id="t_finish"><title>Tool · finish</title><circle cx="772" cy="490" r="19" fill="url(#f_tool)" filter="url(#sh)"/><circle class="ring" cx="772" cy="490" r="22"/><text class="mono" x="772" y="490" style="font-size:10.5px">fn</text><text class="slabel" x="772" y="524">finish</text></g>
 <g id="pop"><rect id="pbg" rx="12" fill="#0a0c16" stroke="#ffffff" stroke-opacity=".18" filter="url(#sh)"/><g id="ptxt"></g></g>
 <script type="text/javascript"><![CDATA[
-const D = {"run": ["scripts/run.py", "Wires the stages in order. The only place that reads env settings."], "sources": ["Sources \u00b7 collect_items()", "Downloads each RSS feed, parses it into items and saves the new ones. Real run: 83 items."], "picker": ["Lead Picker \u00b7 pick_leads()", "Haiku judges each item, 5 in parallel: yes, maybe or no. Real run: 13 leads from 83 items."], "find": ["Find website \u00b7 find_website()", "Model guess, then domain guesses, then a check that the page matches the lead's news. Found 7 of 9 yes leads."], "researcher": ["Researcher \u00b7 research_company()", "A tool-calling loop. The model chooses pages; code fetches and verifies everything it saves. 59 facts, 21 contacts, 0 failed re-checks."], "writer": ["Writer \u00b7 planned", "Drafts 60 to 80 words from the verified facts and your style file."], "checker": ["Checker \u00b7 planned", "Tests every claim in the draft against the fact sheet. One retry, then flagged for you."], "digest": ["Digest \u00b7 planned", "One card per lead: the draft, the best contact channel, a source link per claim."], "telegram": ["Telegram \u00b7 planned", "Cards to your phone. You send every message by hand; the agent never contacts anyone."], "s_fetch": ["HTTP fetcher", "Polite download: honest user agent, robots.txt check, timeout."], "s_fetch_find": ["HTTP fetcher", "Used to test each candidate homepage."], "s_ai_pick": ["AI model", "One ask() method over LiteLLM. Swapping provider is a setting."], "s_ai_find": ["AI model", "Guesses the official URL, then compares the homepage with the lead's news."], "s_ai_res": ["AI model", "Chooses the next page to read and what to record."], "t_fetch": ["Tool \u00b7 fetch_page", "Reads one page of the company's own site. Refuses other domains and robots.txt-blocked pages."], "t_facts": ["Tool \u00b7 add_facts", "Saves a fact only if its exact quote is on the page. An invented quote is rejected."], "t_contacts": ["Tool \u00b7 add_contacts", "Saves a contact only if its exact value is on the page. Never guessed, never scraped."], "t_finish": ["Tool \u00b7 finish", "The model says it has read the useful pages."]};
+const D = {"run": ["scripts/run.py", "Wires the stages in order. The only place that reads env settings."], "sources": ["Sources \u00b7 collect_items()", "Downloads each RSS feed, parses it into items and saves the new ones. Real run: 83 items from 4 feeds."], "picker": ["Lead Picker \u00b7 pick_leads()", "Haiku judges each item, 5 in parallel: yes, maybe or no. Real run: 14 leads from 83 items."], "find": ["Find website \u00b7 find_website()", "Model guess, then domain guesses, then a check that the page matches the lead's news. Real run: found 11 of 14. Eval: 10 of 11 right, 0 wrong."], "researcher": ["Researcher \u00b7 research_company()", "A tool-calling loop. The model chooses pages; code fetches and verifies everything it saves. Real run: 70 facts and 24 contacts across 10 sites."], "writer": ["Writer \u00b7 write_draft()", "Sonnet drafts 50 to 100 words from the verified facts, your profile and your style file. Each sentence names its sources."], "checker": ["Checker \u00b7 check_draft()", "Tests every sentence against the exact quotes it cites. One rewrite, then flagged for you. Real run: 9 ready, 1 flagged."], "report": ["Report \u00b7 card()", "One card per lead: where, news, site, who to reach, what to fix, and the message to tap and copy."], "telegram": ["Telegram \u00b7 send_report()", "Sends the cards to your phone, once per lead. You send every message by hand; the agent never contacts anyone."], "s_fetch": ["HTTP fetcher", "Polite download: honest user agent, robots.txt check, timeout."], "s_fetch_find": ["HTTP fetcher", "Used to test each candidate homepage."], "s_ai_pick": ["AI model", "One ask() method over LiteLLM. Swapping provider is a setting."], "s_ai_find": ["AI model", "Guesses the official URL, then compares the homepage with the lead's news."], "s_ai_res": ["AI model", "Chooses the next page to read and what to record."], "t_fetch": ["Tool \u00b7 fetch_page", "Reads one page of the company's own site. Refuses other domains and robots.txt-blocked pages."], "t_facts": ["Tool \u00b7 add_facts", "Saves a fact only if its exact quote is on the page. An invented quote is rejected."], "t_contacts": ["Tool \u00b7 add_contacts", "Saves a contact only if its exact value is on the page. Never guessed, never scraped."], "t_finish": ["Tool \u00b7 finish", "The model says it has read the useful pages."]};
 
 const NS = "http://www.w3.org/2000/svg", pop = document.getElementById("pop"), txt = document.getElementById("ptxt"), bg = document.getElementById("pbg");
 function wrap(s, n) { const out = []; let cur = ""; s.split(" ").forEach(w => { if ((cur + " " + w).trim().length > n) { out.push(cur); cur = w; } else cur = (cur + " " + w).trim(); }); if (cur) out.push(cur); return out; }
