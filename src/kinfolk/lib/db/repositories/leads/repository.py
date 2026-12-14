@@ -110,3 +110,47 @@ def save_draft(conn: sqlite3.Connection, draft: Draft, check: Check) -> None:
         ),
     )
     conn.commit()
+
+
+def get_drafted_leads(conn: sqlite3.Connection) -> list[Lead]:
+    """Leads with a draft: 'drafted' passed the check, 'flagged' did not."""
+    rows = conn.execute(
+        "SELECT id, verdict, company, country, reason, source, title, link, summary,"
+        " website, facts, contacts, draft, problems FROM leads"
+        " WHERE status IN ('drafted', 'flagged')"
+    ).fetchall()
+
+    return [
+        Lead(
+            id=id,
+            verdict=verdict,
+            company=company,
+            country=country,
+            reason=reason,
+            source=source,
+            title=title,
+            link=link,
+            summary=summary,
+            website=website,
+            facts=TypeAdapter(list[Fact]).validate_json(facts),
+            contacts=TypeAdapter(list[Contact]).validate_json(contacts),
+            draft=Draft.model_validate_json(draft),
+            problems=TypeAdapter(list[Problem]).validate_json(problems),
+        )
+        for (
+            id,
+            verdict,
+            company,
+            country,
+            reason,
+            source,
+            title,
+            link,
+            summary,
+            website,
+            facts,
+            contacts,
+            draft,
+            problems,
+        ) in rows
+    ]

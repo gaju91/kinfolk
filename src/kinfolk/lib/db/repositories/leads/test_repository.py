@@ -8,6 +8,7 @@ from kinfolk.contracts.research import Research
 
 from kinfolk.lib.db.connection import connect
 from kinfolk.lib.db.repositories.leads import (
+    get_drafted_leads,
     get_researched_leads,
     get_unresearched_leads,
     save_draft,
@@ -45,9 +46,7 @@ def test_a_draft_that_failed_its_check_is_saved_flagged_with_its_problems(tmp_pa
     save_draft(conn, draft, Check(lead_id="a1", problems=[problem]))
 
     assert get_researched_leads(conn) == []
-    status, saved_draft, saved_problems = conn.execute(
-        "SELECT status, draft, problems FROM leads WHERE id = 'a1'"
-    ).fetchone()
+    status = conn.execute("SELECT status FROM leads WHERE id = 'a1'").fetchone()[0]
     assert status == "flagged"
-    assert Draft.model_validate_json(saved_draft) == draft
-    assert problem.reason in saved_problems
+    [lead] = get_drafted_leads(conn)
+    assert lead.draft == draft and lead.problems == [problem]

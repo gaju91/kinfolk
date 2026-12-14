@@ -3,7 +3,9 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from kinfolk.contracts.checks import Problem
 from kinfolk.contracts.contacts import Contact
+from kinfolk.contracts.drafts import Draft
 from kinfolk.contracts.facts import Fact
 
 # The start of the funding news is enough to say why now; the full article would pull a
@@ -27,6 +29,10 @@ class Lead(BaseModel):
     website: str | None = None
     facts: list[Fact] = []
     contacts: list[Contact] = []
+
+    # Filled in by the writer. Problems are what the check rejected; none means it passed.
+    draft: Draft | None = None
+    problems: list[Problem] = []
 
     @property
     def news(self) -> str:

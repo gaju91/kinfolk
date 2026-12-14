@@ -1,5 +1,6 @@
 from kinfolk.lib.db.connection import connect
 from kinfolk.lib.db.repositories import (
+    get_drafted_leads,
     get_new_items,
     get_researched_leads,
     get_unresearched_leads,
@@ -12,6 +13,7 @@ from kinfolk.lib.db.repositories import (
 
 __all__ = [
     "connect",
+    "get_drafted_leads",
     "get_new_items",
     "get_researched_leads",
     "get_unresearched_leads",
