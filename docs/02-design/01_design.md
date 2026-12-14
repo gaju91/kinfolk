@@ -35,7 +35,7 @@ The diagram reads left to right, top to bottom. It starts at the User (START) an
 | User | The person: runs the agent from a terminal, reviews cards on a phone, sends the final message by hand |
 | Cloud APIs | Services outside the user's machine: the Anthropic Messages API and the Telegram Bot API |
 | Agents (LLM) | The steps that call a model: Lead Picker, Researcher, Writer, Checker, Profile builder |
-| Code | Plain code with no model: agent CLI, Fetcher, Parser, Digest, Telegram bot, and the Local store |
+| Code | Plain code with no model: agent CLI, Fetcher, Parser, Report (Telegram cards), and the Local store |
 | Public internet | Read-only public sources: RSS feeds (4 feeds, one source type) and company websites |
 
 The dashed "User's Mac" box covers the Agents and Code lanes. Nothing inside it accepts inbound connections; it only makes outbound calls. The Local store (one SQLite file) is read and written by every step.
@@ -53,7 +53,7 @@ The dashed "User's Mac" box covers the Agents and Code lanes. Nothing inside it 
 9. The Researcher is a short tool-calling loop (about 8 turns, about 5 fetches). The LLM chooses which of the company's own pages to read, and records facts and contacts through tools. Plain code fetches, stays on the company's domain, checks each quote appears in the page, and checks each contact string appears in the page's raw HTML. The result is one `Research` per lead: website, facts, contacts, pages read, and why it stopped.
 10. The Writer (LLM) drafts a 60 to 80 word message from the fact sheet plus the Profile builder's "user and style" file.
 11. The Checker (LLM) tests each claim against the fact sheet. A failed draft goes back to the Writer once; after that it is flagged for the human.
-12. The Digest (markdown and CSV) is built and the Telegram bot makes one card per lead.
+12. The Report formats one card per drafted or flagged lead (the message, the quote behind each sentence, the contacts, and the check's problems if flagged).
 13. The bot sends cards to the Telegram Bot API over HTTPS and polls it for button taps (the Mac makes the calls out; nothing comes in).
 14. The Bot API pushes cards to the Telegram app. The user reviews, approves, edits or skips, then sends the message to the founder by hand (END). The agent never contacts anyone.
 
@@ -66,7 +66,7 @@ LLM calls happen in steps 5, 9, 10 and 11 (Haiku for 5, Sonnet for the rest).
 - Lead Picker: `leads` rows with a reason, and sets `items.status` to picked or skipped. Skipped items stay in `items` so they are not judged again.
 - Researcher: fills the lead's own row: `website`, `facts` (the claim, the exact quote, the source URL and the date), `contacts` (kind, exact value, company or person, the page it came from), and sets the lead's `status` from `new` to `researched`. The lists are stored as JSON in the `leads` table.
 - Writer and Checker: the final draft and the Checker's problems on the lead (`draft`, `problems`), with status `drafted` if it passed or `flagged` if it failed after the rewrite. The Checker lives in the writer stage (`writer/check`) because it only ever runs inside the write, check, rewrite loop; it is still a separate model call with its own prompt and model.
-- Telegram buttons: lead status changes (new, drafted, approved, sent, replied, closed). Only the user changes status.
+- Report: each drafted or flagged lead is sent to Telegram as one card, after one summary message, then marked `reported` so it is never sent twice. Lead statuses so far: new, researched, drafted, flagged, reported. Later statuses (sent, replied, closed) are set only by the user.
 
 ## 4. Components
 
@@ -78,7 +78,7 @@ LLM calls happen in steps 5, 9, 10 and 11 (Haiku for 5, Sonnet for the rest).
 | 4 | Profile builder | LLM, runs rarely | Reads the author's site and pasted or exported profile text; writes a "me" file and style notes from 5 to 10 writing samples | Overclaiming skills | Author reads and corrects it once |
 | 5 | Writer | LLM (larger) | Drafts a 60 to 80 word message using only the fact sheet and the me file | Invented detail, generic tone | Edit rate by author; style check |
 | 6 | Checker | LLM (larger) | Splits the draft into claims, tests each against the fact sheet, returns pass or fail per claim. One retry to the writer. | Misses a wrong claim, rejects a right one | Seeded bad drafts: catch rate and false alarm rate |
-| 7 | Digest and Telegram bot | code | Builds a markdown and CSV digest from the database; sends it and a card per lead | Bot setup, message length | Manual; snapshot tests |
+| 7 | Report | code | Sends a summary and one plain-text card per drafted or flagged lead to Telegram, then marks the lead reported | Bot setup, message length | Tests with a fake Telegram |
 | 8 | Local store | SQLite plus files | items, leads, facts, drafts, checks, status | Schema churn | Tests on state transitions |
 | 9 | Capture | code | Accepts pasted or saved text (LinkedIn, X, anything) and turns it into facts the same way | User pastes wrong thing | Manual |
 
@@ -102,7 +102,7 @@ Week-1 feeds: Wamda, TechCrunch, Flat6Labs, Misk. Google News was dropped becaus
 
 ## 6. Data flow
 
-fetch -> parse -> items -> lead picker -> leads -> researcher (facts stored with exact quotes) -> write -> check -> (retry once) -> digest -> Telegram -> user marks status.
+fetch -> parse -> items -> lead picker -> leads -> researcher (facts stored with exact quotes) -> write -> check -> (retry once) -> report (Telegram cards) -> user marks status.
 Every stage reads saved data, never the network, except Fetch and Research. Any stage can re-run alone.
 
 ## 7. Evals and the case study
@@ -134,7 +134,7 @@ Order matters; later items are cut first.
 2. Lead Picker with a small labeled set.
 3. Research (company site only) and fact sheets.
 4. Writer and Checker with the retry loop and the seeded-error eval.
-5. Digest file and status commands (`agent mark`).
+5. Report: Telegram cards, then status commands (`agent mark`).
 6. Profile builder.
 7. Telegram delivery with buttons (stretch).
 8. README, case study, LOG.md.

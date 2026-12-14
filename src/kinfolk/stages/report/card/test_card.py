@@ -28,19 +28,27 @@ LEAD = Lead(
 )
 
 
-def test_a_card_shows_the_message_the_quote_behind_it_and_who_to_send_it_to():
+def test_a_card_puts_the_message_in_a_copy_block_with_its_quote_and_contact():
     text = card(LEAD)
 
-    assert "Ready to send" in text
-    assert "Ziina is licensed by the Central Bank of the UAE. Would a short call be useful?" in text
-    assert '- F1: "Licensed by the Central Bank of the UAE" (https://ziina.com)' in text
-    assert "- email: hello@ziina.com (https://ziina.com/contact)" in text
+    assert text.startswith("🟢 <b>Ziina</b>")
+    assert "<pre>Ziina is licensed by the Central Bank of the UAE. Would a short call be useful?</pre>" in text
+    assert "“Licensed by the Central Bank of the UAE”" in text
+    assert "hello@ziina.com" in text
 
 
-def test_a_flagged_card_says_so_and_shows_why():
+def test_a_flagged_card_says_what_to_fix():
     problem = Problem(sentence="Ziina is licensed.", reason="the quote says something else")
 
     text = card(LEAD.model_copy(update={"problems": [problem]}))
 
-    assert text.startswith("Ziina (UAE)\nFLAGGED")
-    assert "the quote says something else" in text
+    assert text.startswith("🟠")
+    assert "Fix before sending" in text and "the quote says something else" in text
+
+
+def test_text_from_websites_cannot_break_the_message_markup():
+    lead = LEAD.model_copy(update={"company": "R&D <Labs>", "reason": "a < b"})
+
+    text = card(lead)
+
+    assert "<b>R&amp;D &lt;Labs&gt;</b>" in text and "a &lt; b" in text

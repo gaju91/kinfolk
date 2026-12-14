@@ -14,5 +14,7 @@ class Env(BaseSettings):
     writer_model: str = "anthropic/claude-sonnet-5-5"
     checker_model: str = "anthropic/claude-sonnet-5-5"
     llm_api_key: str | None = None
+    telegram_token: str | None = None
+    telegram_chat_id: str | None = None
 
 env = Env()

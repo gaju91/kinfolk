@@ -10,9 +10,11 @@ from kinfolk.config.sources import load_sources
 from kinfolk.lib.db import connect
 from kinfolk.lib.http.fetcher import Fetcher
 from kinfolk.lib.llm import Llm
+from kinfolk.lib.telegram import Telegram
 
 # Stages: the pipeline steps
 from kinfolk.stages.picker import pick_leads
+from kinfolk.stages.report import send_report
 from kinfolk.stages.researcher import research_leads
 from kinfolk.stages.sources import collect_items
 from kinfolk.stages.writer import draft_leads
@@ -42,6 +44,11 @@ def main() -> None:
     draft_leads(
         llm, env.writer_model, env.checker_model, conn, about_me.read_text(), style.read_text()
     )
+
+    if env.telegram_token and env.telegram_chat_id:
+        send_report(Telegram(env.telegram_token), env.telegram_chat_id, conn)
+    else:
+        print("Telegram is not set up, so no cards were sent. See .env.example.")
 
 
 if __name__ == "__main__":

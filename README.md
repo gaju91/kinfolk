@@ -4,7 +4,7 @@
 
 Kinfolk is a configurable networking agent: describe who you want to meet and where to look; it finds targets from public sources, researches them, drafts a message and fact-checks it.
 
-**Status: steps 1 to 3 are built and tested** (sources, lead picker, researcher); the writer, checker, digest and Telegram bot are next. First use is research for Saudi and UAE startup founders, as a one-week proof-of-work project.
+**Status: the pipeline runs end to end** (sources, lead picker, researcher, writer with its checker, and Telegram cards), with an eval for each step that calls a model. Status commands and Telegram buttons are next. First use is research for Saudi and UAE startup founders, as a one-week proof-of-work project.
 
 ![Kinfolk pipeline: built steps are green, planned steps are dashed](docs/02-design/architecture.svg)
 
@@ -55,7 +55,7 @@ kinfolk/
 │       ├── picker/         # Lead Picker
 │       ├── researcher/     # Researcher
 │       ├── writer/         # Writer, with the Checker in writer/check
-│       └── report/         # digest and Telegram cards
+│       └── report/         # Telegram cards
 ├── evals/                  # labeled sets and scoring scripts, per stage
 ├── data/                   # gitignored: the SQLite database
 ├── docs/   assets/   LOG.md   README.md   pyproject.toml

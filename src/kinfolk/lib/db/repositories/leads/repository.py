@@ -154,3 +154,9 @@ def get_drafted_leads(conn: sqlite3.Connection) -> list[Lead]:
             problems,
         ) in rows
     ]
+
+
+def mark_reported(conn: sqlite3.Connection, lead_id: str) -> None:
+    """The lead's card was sent to the person, so it is not sent again."""
+    conn.execute("UPDATE leads SET status = 'reported' WHERE id = ?", (lead_id,))
+    conn.commit()
