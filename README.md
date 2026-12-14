@@ -54,8 +54,7 @@ kinfolk/
 │       ├── sources/        # fetch and parse feeds and pages
 │       ├── picker/         # Lead Picker
 │       ├── researcher/     # Researcher
-│       ├── writer/         # Writer
-│       ├── checker/        # Checker
+│       ├── writer/         # Writer, with the Checker in writer/check
 │       └── report/         # digest and Telegram cards
 ├── evals/                  # labeled sets and scoring scripts, per stage
 ├── data/                   # gitignored: the SQLite database

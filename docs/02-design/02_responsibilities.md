@@ -9,7 +9,7 @@ Dependencies point down only. A layer never imports from a layer above it.
 ```
 scripts/                 wires things together, the only place that reads env
    |
-stages/                  business steps: sources, picker, researcher, writer, checker, report
+stages/                  business steps: sources, picker, researcher, writer (with its checker), report
    |
 lib/                     tools with no knowledge of the pipeline: http, db, llm
    |
@@ -38,7 +38,7 @@ Short test for any file: if it mentions funding, leads, founders or a source, it
 | Items, with a `status` of new, skipped or picked | `stages/sources` writes them, `stages/picker` sets the status | `items` |
 | Leads and the reason | `stages/picker` | `leads` |
 | Facts (the claim, the exact quote, the source URL and date), contacts the company or person published, and the website | `stages/researcher` | `leads` (JSON columns `facts` and `contacts`, plus `website`; `status` becomes `researched`) |
-| Drafts and checks | writer and checker stages | `drafts`, `checks` |
+| Drafts and checks | writer stage (`writer/check` checks each draft) | `leads`: `draft`, `problems`, status `drafted` or `flagged` |
 | Lead status | the user, through scripts or Telegram buttons | `leads.status` |
 
 The fetcher saves nothing, and downloaded pages are not saved anywhere. Feed text is parsed into items and dropped. Company page text is read once by the researcher and dropped after each fact's exact quote has been checked against it.

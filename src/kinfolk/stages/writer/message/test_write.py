@@ -7,7 +7,7 @@ from kinfolk.contracts.leads import Lead
 
 from kinfolk.lib.llm import Llm
 
-from kinfolk.stages.writer.write import write_draft
+from kinfolk.stages.writer.message.write import write_draft
 
 
 class FakeLlm(Llm):

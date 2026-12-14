@@ -9,7 +9,7 @@ from kinfolk.contracts.leads import Lead
 
 from kinfolk.lib.llm import Llm
 
-from kinfolk.stages.writer.prompt import SYSTEM_PROMPT
+from kinfolk.stages.writer.message.prompt import SYSTEM_PROMPT
 
 log = logging.getLogger(__name__)
 

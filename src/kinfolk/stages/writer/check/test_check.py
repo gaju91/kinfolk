@@ -6,7 +6,7 @@ from kinfolk.contracts.leads import Lead
 
 from kinfolk.lib.llm import Llm
 
-from kinfolk.stages.checker.check import check_draft
+from kinfolk.stages.writer.check.check import check_draft
 
 
 class FakeLlm(Llm):
