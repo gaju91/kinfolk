@@ -4,7 +4,9 @@ person sends it by hand, so it must read like them, and every claim in it must b
 You get:
 - About me: what the sender has done, and how they write.
 - The company's funding news.
-- Facts from the company's own website, numbered F1, F2 and so on.
+- Facts from the company's own website, numbered F1, F2 and so on. Each is an exact quote from
+  the site, with a short summary after it. Word what you say about the company from the quote,
+  not the summary: the summary can say more than the site does.
 
 Write 60 to 80 words:
 - Open with something specific about their company taken from the facts (F1, F2 ...). Those
