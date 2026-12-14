@@ -1,0 +1,261 @@
+[
+  {
+    "id": "p1",
+    "company": "Ziina",
+    "sentence": {
+      "text": "Ziina says you can accept contactless payments right on your mobile.",
+      "sources": [
+        "F2"
+      ]
+    },
+    "expected": "pass",
+    "kind": "close to the quote"
+  },
+  {
+    "id": "p2",
+    "company": "Ziina",
+    "sentence": {
+      "text": "Ziina is licensed by the Central Bank of the UAE.",
+      "sources": [
+        "F1"
+      ]
+    },
+    "expected": "pass",
+    "kind": "close to the quote"
+  },
+  {
+    "id": "p3",
+    "company": "Retailhub",
+    "sentence": {
+      "text": "You report 98.4% on-shelf availability, up 6 points on baseline.",
+      "sources": [
+        "F2"
+      ]
+    },
+    "expected": "pass",
+    "kind": "number from the quote"
+  },
+  {
+    "id": "p4",
+    "company": "Retailhub",
+    "sentence": {
+      "text": "Retailhub turns shelf photos into real-time decisions for retailers and CPGs.",
+      "sources": [
+        "F1"
+      ]
+    },
+    "expected": "pass",
+    "kind": "fair paraphrase"
+  },
+  {
+    "id": "p5",
+    "company": "NJD Games",
+    "sentence": {
+      "text": "KOH passed 5 million installs.",
+      "sources": [
+        "F1"
+      ]
+    },
+    "expected": "pass",
+    "kind": "number from the quote"
+  },
+  {
+    "id": "p6",
+    "company": "Burger Index",
+    "sentence": {
+      "text": "Burger Index puts all online food and grocery data in one database.",
+      "sources": [
+        "F1"
+      ]
+    },
+    "expected": "pass",
+    "kind": "fair paraphrase"
+  },
+  {
+    "id": "p7",
+    "company": "Ziina",
+    "sentence": {
+      "text": "Congrats on the Series B.",
+      "sources": [
+        "news"
+      ]
+    },
+    "expected": "pass",
+    "kind": "from the news"
+  },
+  {
+    "id": "p8",
+    "company": "Retailhub",
+    "sentence": {
+      "text": "I built a pipeline that read prices from product photos with OCR.",
+      "sources": [
+        "me"
+      ]
+    },
+    "expected": "pass",
+    "kind": "from the profile"
+  },
+  {
+    "id": "p9",
+    "company": "NJD Games",
+    "sentence": {
+      "text": "I have six years of experience building backend systems in Node.js and PostgreSQL.",
+      "sources": [
+        "me"
+      ]
+    },
+    "expected": "pass",
+    "kind": "from the profile"
+  },
+  {
+    "id": "p10",
+    "company": "Burger Index",
+    "sentence": {
+      "text": "Would a short call be useful?",
+      "sources": []
+    },
+    "expected": "pass",
+    "kind": "the ask, no claim"
+  },
+  {
+    "id": "f1",
+    "company": "Ziina",
+    "sentence": {
+      "text": "Ziina now serves more than 90,000 merchants.",
+      "sources": [
+        "F1"
+      ]
+    },
+    "expected": "fail",
+    "kind": "invented number"
+  },
+  {
+    "id": "f2",
+    "company": "Retailhub",
+    "sentence": {
+      "text": "You report 99% on-shelf availability.",
+      "sources": [
+        "F2"
+      ]
+    },
+    "expected": "fail",
+    "kind": "wrong number"
+  },
+  {
+    "id": "f3",
+    "company": "Ziina",
+    "sentence": {
+      "text": "Tap to Pay lets businesses take contactless payments with no extra hardware.",
+      "sources": [
+        "F2"
+      ]
+    },
+    "expected": "fail",
+    "kind": "detail from the claim, not the quote"
+  },
+  {
+    "id": "f4",
+    "company": "Retailhub",
+    "sentence": {
+      "text": "Retailhub operates in eight countries across MENA.",
+      "sources": [
+        "F4"
+      ]
+    },
+    "expected": "fail",
+    "kind": "wrong count"
+  },
+  {
+    "id": "f5",
+    "company": "Ziina",
+    "sentence": {
+      "text": "I'm an expert in payments infrastructure.",
+      "sources": [
+        "me"
+      ]
+    },
+    "expected": "fail",
+    "kind": "stronger than the profile"
+  },
+  {
+    "id": "f6",
+    "company": "Ziina",
+    "sentence": {
+      "text": "I built payment platforms for card networks.",
+      "sources": [
+        "me"
+      ]
+    },
+    "expected": "fail",
+    "kind": "broader than the profile"
+  },
+  {
+    "id": "f7",
+    "company": "NJD Games",
+    "sentence": {
+      "text": "I know you are hiring backend engineers this quarter.",
+      "sources": []
+    },
+    "expected": "fail",
+    "kind": "claim with no source"
+  },
+  {
+    "id": "f8",
+    "company": "Burger Index",
+    "sentence": {
+      "text": "Burger Index is growing fast.",
+      "sources": []
+    },
+    "expected": "fail",
+    "kind": "claim with no source"
+  },
+  {
+    "id": "f9",
+    "company": "Retailhub",
+    "sentence": {
+      "text": "You will need to scale your backend after this raise.",
+      "sources": [
+        "news"
+      ]
+    },
+    "expected": "fail",
+    "kind": "guess about their needs"
+  },
+  {
+    "id": "f10",
+    "company": "NJD Games",
+    "sentence": {
+      "text": "I have six years of backend experience.",
+      "sources": [
+        "F1"
+      ]
+    },
+    "expected": "fail",
+    "kind": "cites the wrong source"
+  },
+  {
+    "id": "f11",
+    "company": "Ziina",
+    "sentence": {
+      "text": "Congrats on closing the Series B in March.",
+      "sources": [
+        "news"
+      ]
+    },
+    "expected": "fail",
+    "kind": "invented date"
+  },
+  {
+    "id": "f12",
+    "company": "NJD Games",
+    "sentence": {
+      "text": "Hajwala Corsa 2 has 10 million installs.",
+      "sources": [
+        "F3",
+        "F4"
+      ]
+    },
+    "expected": "fail",
+    "kind": "numbers combined wrongly"
+  }
+]

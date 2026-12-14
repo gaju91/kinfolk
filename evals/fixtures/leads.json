@@ -1,0 +1,109 @@
+[
+  {
+    "id": "e96314ebfc7db98e",
+    "company": "Ziina",
+    "country": "UAE",
+    "summary": "UAE-based fintech Ziina has raised $52 million in a Series B round co-led by US-based Altos Ventures and Spice Expeditions, with participation from Long Journey Ventures and existing investors Y Combinator, FJ Labs, Class 5 Global, MEVP, Oraseya Capital and JIMCO. The round brings Ziina’s total funding to $82 million. Founded in 2020 by Faisal, Sarah and Talal Toukan, Ziina provides digital financial services to individuals and businesses. Since its Series A in September 2024, the company has recorded an 18-fold increase in annual recurring revenue and a 17-fold increase in annual payment volu",
+    "facts": [
+      {
+        "claim": "Ziina is licensed by the Central Bank of the UAE.",
+        "quote": "Licensed by the Central Bank of the UAE",
+        "url": "https://ziina.com"
+      },
+      {
+        "claim": "Ziina's Tap to Pay lets businesses accept contactless payments on a phone with no extra hardware.",
+        "quote": "Accept contactless payments right on your mobile.",
+        "url": "https://ziina.com"
+      },
+      {
+        "claim": "Ziina's mission is financial freedom for people in the Middle East.",
+        "quote": "We’re on a mission to bring financial freedom to every person in the Middle East.",
+        "url": "https://ziina.com"
+      },
+      {
+        "claim": "A business account needs only an Emirates ID.",
+        "quote": "Create account in a minute—all you need is your Emirates ID",
+        "url": "https://ziina.com"
+      }
+    ]
+  },
+  {
+    "id": "939a1772cd68389d",
+    "company": "Retailhub",
+    "country": "UAE",
+    "summary": "UAE-based retailtech startup Retailhub has raised $1.2 million in an oversubscribed seed round led by 21 Ventures, with follow-on investment from Oraseya Capital and participation from GO Ventures and other institutional and angel investors. Founded in 2022 by Daniel Alimov and Alena Mishina, Retailhub uses artificial intelligence to provide grocery retailers and delivery platforms with real-time visibility of shelf inventory, helping them improve product availability, address stock shortages and reduce food waste. The Hub71-backed startup currently processes more than 400,000 shelf images dai",
+    "facts": [
+      {
+        "claim": "Retailhub builds operational AI for retail execution.",
+        "quote": "Retailhub builds operational AI for retail execution across aggregators, retailers, and CPGs, turning every shelf photo into a real-time decision.",
+        "url": "https://retailhub.ae"
+      },
+      {
+        "claim": "Retailhub reports 98.4% on-shelf availability, up 6 points.",
+        "quote": "On-shelf availability: 98.4% (+6.0pt vs. baseline)",
+        "url": "https://retailhub.ae"
+      },
+      {
+        "claim": "Order fulfilment rose from 90% to 96%.",
+        "quote": "Order fulfillment rate: 96% (up from 90% at onboarding)",
+        "url": "https://retailhub.ae"
+      },
+      {
+        "claim": "Retailhub operates in five Gulf markets.",
+        "quote": "Markets: United Arab Emirates, Saudi Arabia, Qatar, Kuwait, Oman.",
+        "url": "https://retailhub.ae"
+      }
+    ]
+  },
+  {
+    "id": "e28f2cbf092c971d",
+    "company": "NJD Games",
+    "country": "Saudi Arabia",
+    "summary": "Saudi Arabia-based gaming studio NJD Games has raised $1.1 million (SAR 4.125 million) in an investment round co-led by Impact46 and Merak Capital. Founded in 2022 by Salman Almutiri (CEO) and Waleed Alqahtany, NJD Games specialises in developing drift and racing games. Its portfolio includes King of Hajwala and Hajwala Korsa, which have collectively recorded more than eight million downloads and attracted over 200,000 monthly active players. The fresh capital will support the studio’s international expansion, portfolio development and integration of artificial intelligence into its game devel",
+    "facts": [
+      {
+        "claim": "KOH passed 5 million installs.",
+        "quote": "The journey began with \"KOH,\" with over 5 million installs and growing, we saw a market opportunity.",
+        "url": "https://www.njdgames.com"
+      },
+      {
+        "claim": "KOH is a Saudi drifting game with maps inspired by Riyadh.",
+        "quote": "Saudi Arabian drifting game featuring realistic model designs and famous cars, with maps inspired by Riyadh.",
+        "url": "https://www.njdgames.com"
+      },
+      {
+        "claim": "NJD Games has 10+ games, 50M+ installs and 1M+ active players.",
+        "quote": "10+ Games 50M+ Installs 1M+ Active Players",
+        "url": "https://www.njdgames.com"
+      },
+      {
+        "claim": "Hajwala Corsa 2 is their newest release.",
+        "quote": "Our newest release and the boldest Hajwala yet.",
+        "url": "https://www.njdgames.com"
+      }
+    ]
+  },
+  {
+    "id": "91382aceeed639f1",
+    "company": "Burger Index",
+    "country": null,
+    "summary": "Spain-based AI data infrastructure startup Burger Index has raised $4 million in a seed funding round led by Vision Ventures, with participation from Sparking Capital and Optiscape. Founded by Lebanese entrepreneurs Wassim Berro and Maurice Karam, Burger Index develops AI-powered data infrastructure that enables businesses to access, query, analyse and monitor live and historical online data across the food and grocery industry through a unified database. Operating across more than 30 countries, the company serves a global customer base that includes DoorDash, Glovo, Nestlé, McDonald’s, Carref",
+    "facts": [
+      {
+        "claim": "Burger Index is one database for online food and grocery data.",
+        "quote": "One database for all online food & grocery data",
+        "url": "https://burgerindex.com"
+      },
+      {
+        "claim": "It replaces scraping, enrichment and visualisation with one infrastructure.",
+        "quote": "Burger Index replaces scraping, enrichment and visualisation with a single infrastructure that delivers structured, decision-ready data",
+        "url": "https://burgerindex.com"
+      },
+      {
+        "claim": "It calls itself the answer engine for online food and grocery data.",
+        "quote": "The answer engine for online food & grocery data",
+        "url": "https://burgerindex.com"
+      }
+    ]
+  }
+]
